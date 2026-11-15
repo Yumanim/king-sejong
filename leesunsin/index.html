@@ -1,0 +1,1362 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바다를 지킨 장군, 이순신</title>
+<meta name="description" content="초등학교 3~4학년을 위한 이순신 장군 학습 자료예요. 생애, 대표 업적 TOP 20, 직접 해 보는 체험 8가지를 담았어요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#c0392b; --green:#2f8f6f; --gold:#f2c14e; --cream:#f8f3e6; --sea:#2bb3b1;
+  --night1:#06122b; --night2:#0b2146; --night3:#0f2f5a;
+  --card:rgba(6,18,43,.72); --line:rgba(248,243,230,.18);
+  --muted:#cdd6e6; --ok:#46c79b; --bad:#ef7666;
+  --serif:"Gowun Batang","Batang","AppleMyungjo",serif;
+  --sans:"Gowun Dodum","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  margin:0;color:var(--cream);font-family:var(--sans);font-size:17px;line-height:1.7;
+  background-color:var(--night1);
+  background-image:
+    /* 거북선 등딱지: 육각형 판과 쇠못 */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='97' viewBox='0 0 84 97'%3E%3Cg fill='none' stroke='%23f2c14e' stroke-opacity='.10' stroke-width='1.6'%3E%3Cpath d='M42 2 80 24v45L42 91 4 69V24Z'/%3E%3Cpath d='M42 14 70 30v33L42 79 14 63V30Z' stroke-opacity='.05'/%3E%3C/g%3E%3Cg fill='%23f2c14e' fill-opacity='.13'%3E%3Cpath d='M42 40l3 6h-6Z'/%3E%3Cpath d='M42 2l2.5 5h-5Z'/%3E%3Cpath d='M4 69l2.5 5h-5Z'/%3E%3Cpath d='M80 69l2.5 5h-5Z'/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 90% 60% at 50% 0%,rgba(43,179,177,.18),transparent 70%),
+    linear-gradient(180deg,var(--night1),var(--night2) 45%,var(--night3));
+  background-attachment:fixed;
+  overflow-x:clip;word-break:keep-all;overflow-wrap:break-word;
+}
+/* 화면 아래쪽에 깔리는 거북선 그림자와 물결 */
+body::before{
+  content:"";position:fixed;inset:auto 0 0 0;height:46vh;z-index:-1;pointer-events:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 300'%3E%3Cg fill='%23000814' fill-opacity='.55'%3E%3Cpath d='M150 205c40-90 140-120 300-120s250 30 300 120Z'/%3E%3Cpath d='M120 200h660l-40 55H170Z'/%3E%3Cpath d='M160 190c-30-10-50-30-55-55 10-8 28-6 38 4l-8-22c14-2 26 8 30 22 10 20 12 35 10 51Z'/%3E%3Cpath d='M760 190c25-10 40-22 48-40 6 14 2 32-10 46Z'/%3E%3C/g%3E%3Cg stroke='%23000814' stroke-opacity='.45' stroke-width='5'%3E%3Cpath d='M220 250l-18 42M290 252l-18 42M360 253l-18 42M430 253l-18 42M500 253l-18 42M570 253l-18 42M640 252l-18 42M710 250l-18 42'/%3E%3C/g%3E%3C/svg%3E") right -4vw bottom 5vh / min(820px,90vw) auto no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='40' viewBox='0 0 160 40'%3E%3Cpath d='M0 20c20-14 60-14 80 0s60 14 80 0' fill='none' stroke='%232bb3b1' stroke-opacity='.16' stroke-width='3'/%3E%3C/svg%3E") 0 100% / 160px 40px repeat-x,
+    linear-gradient(180deg,transparent,rgba(3,10,26,.55));
+}
+h1,h2,h3{font-family:var(--serif);line-height:1.35;margin:0}
+p{margin:.5em 0}
+a{color:var(--gold)}
+svg{display:block;max-width:100%;height:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* 표지 */
+.hero{text-align:center;padding:40px 16px 0;overflow:hidden}
+.hero .kicker{color:var(--gold);letter-spacing:.08em;font-size:15px;margin:0 0 6px}
+.hero h1{font-size:clamp(30px,7vw,52px);text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.hero .lead{color:var(--muted);margin:10px auto 0;max-width:32em}
+.cover-ship{width:min(100%,980px);margin:18px auto 0}
+
+/* 메뉴 */
+.nav{position:sticky;top:0;z-index:20;background:rgba(6,18,43,.97);border-bottom:2px solid var(--gold);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.subnav{list-style:none;margin:0 auto;max-width:1040px;display:flex;gap:6px;padding:6px 8px;overflow-x:auto;scrollbar-width:none;align-items:center;min-height:52px}
+.subnav::-webkit-scrollbar{display:none}
+.subnav a{flex:none;display:flex;align-items:center;justify-content:center;height:40px;padding:0 14px;border-radius:999px;
+  text-decoration:none;color:var(--cream);font-family:var(--serif);font-size:16px;white-space:nowrap;transition:background .2s,color .2s}
+.subnav a:hover{background:rgba(242,193,78,.2)}
+.subnav a.on{background:var(--gold);color:#1a1f3d;font-weight:700}
+
+/* 섹션 */
+main{max-width:1040px;margin:0 auto;padding:22px 16px 40px}
+.group{scroll-margin-top:70px;margin-top:34px}
+.group:first-child{margin-top:6px}
+.group-head{max-width:820px;margin:0 auto 16px}
+.group-head span{display:block;color:var(--gold);font-size:15px;letter-spacing:.06em}
+.group-head h2{font-size:clamp(27px,5vw,34px)}
+.group-head p{margin:6px 0 0;color:var(--muted)}
+.sec{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 22px;margin:0 auto 24px;max-width:820px;scroll-margin-top:70px;
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sec.wide{max-width:none}
+.sec>h2{display:flex;align-items:center;gap:12px;font-size:25px;margin-bottom:10px}
+.num{flex:none;min-width:38px;height:38px;padding:0 8px;border-radius:999px;background:var(--gold);color:#1a1f3d;
+  display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:700;font-size:20px}
+.sec h3{font-size:19px;color:var(--gold);margin:22px 0 6px}
+.key{border-left:4px solid var(--gold);background:rgba(242,193,78,.1);border-radius:0 12px 12px 0;padding:11px 15px;margin:16px 0 0}
+.key p{margin:.25em 0}
+.note{color:var(--muted);font-size:15px;margin:10px 0 0}
+.back{margin:-2px 0 10px;font-size:15.5px}
+.back a{text-decoration:none;border-bottom:1px solid currentColor}
+
+/* 핵심 정보와 연표 */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.fact{background:rgba(3,10,26,.55);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+.fact span{display:block;font-size:14px;color:var(--gold)}
+.fact b{font-family:var(--serif);font-size:19px;line-height:1.4}
+.fact small{display:block;color:var(--muted);font-size:14px}
+.timeline{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:26px}
+.timeline li{position:relative;padding:6px 0 6px 22px;border-left:2px solid var(--sea);margin-left:6px}
+.timeline li::before{content:"";position:absolute;left:-7px;top:15px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--gold)}
+.timeline b{color:var(--gold);margin-right:8px;font-family:var(--serif)}
+
+/* 업적 카드 */
+.ach-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.ach-card{background:rgba(3,10,26,.6);border:1px solid var(--line);border-radius:18px;padding:18px;min-width:0;scroll-margin-top:70px}
+.ach-card.ach-top{border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(242,193,78,.12)}
+.ach-card header{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.ach-rank{flex:none;width:54px;height:54px;border-radius:50%;background:#1d3563;color:var(--cream);border:1px solid var(--line);display:flex;align-items:baseline;justify-content:center;padding-top:9px;font-family:var(--serif);font-size:25px;font-weight:700}
+.ach-rank small{font-size:13px;margin-left:1px}
+.ach-top .ach-rank{background:var(--gold);color:#1a1f3d;border-color:var(--gold)}
+.ach-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ach-tag{color:#fff;font-size:14px;padding:1px 11px;border-radius:999px}
+.t-sea{background:#2c63b8}.t-ship{background:#b4521e}.t-rec{background:#8a6614}.t-lead{background:#6b4fa8}
+.t-people{background:#257a5e}.t-ally{background:#14808c}.t-def{background:#b03a2e}
+.ach-year{color:var(--muted);font-size:15px}
+.ach-card h3{font-size:22px;color:var(--cream);margin:6px 0 8px}
+.ach-card p{margin:0 0 12px}
+.ach-why{border-left:4px solid var(--gold);background:rgba(242,193,78,.1);border-radius:0 12px 12px 0;padding:10px 13px;margin-bottom:14px}
+.ach-why b{color:var(--gold);display:block}
+.ach-play{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.ach-card figure{margin:0}
+.ach-card figure img{display:block;width:100%;max-width:640px;height:auto;max-height:360px;object-fit:contain;background:rgba(3,10,26,.5);border-radius:10px;margin:0 auto}
+.ach-card figcaption{font-size:15px;line-height:1.6;margin-top:8px}
+.ach-card figcaption small{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.ach-kind{display:inline-block;background:var(--sea);color:#04202a;font-weight:700;font-size:13px;padding:0 8px;border-radius:5px}
+.ach-ph{background:rgba(248,243,230,.1);border:1px dashed var(--line);border-radius:10px;min-height:150px;padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;font-size:15px}
+.ach-ph strong{font-size:16px}
+figure.ach-failed img,figure.ach-failed figcaption{display:none}
+figure.ach-failed .ach-ph[hidden]{display:flex!important}
+.rule{font-size:15.5px}
+.tag-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+
+/* 버튼 */
+.btn{border:1px solid transparent;border-radius:999px;background:var(--gold);color:#1a1f3d;padding:9px 18px;min-height:44px;font-weight:700;transition:transform .12s,filter .15s}
+.btn:hover{filter:brightness(1.08)}
+.btn:active{transform:scale(.97)}
+.btn.sub{background:transparent;color:var(--cream);border-color:var(--line);font-weight:400}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.play{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;text-decoration:none;line-height:1.3;border-radius:14px;padding:7px 15px}
+.btn.play span{font-weight:400;font-size:14px}
+.pill{display:inline-flex;flex-wrap:wrap;background:rgba(3,10,26,.6);border:1px solid var(--line);border-radius:22px;padding:4px;max-width:100%}
+.pill button{border:0;background:transparent;border-radius:999px;padding:8px 16px;min-height:40px;color:var(--cream);transition:background .2s,color .2s}
+.pill button[aria-pressed="true"]{background:var(--gold);color:#1a1f3d;font-weight:700}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+.stage{background:rgba(2,8,22,.55);border:1px solid var(--line);border-radius:16px;padding:10px;margin:12px 0}
+.stage svg text{font-family:var(--sans);paint-order:stroke;stroke:#04122a;stroke-width:5px;stroke-linejoin:round}
+.steps{list-style:none;padding:0;margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.steps li{font-size:14.5px;padding:3px 11px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.steps li.on{background:var(--gold);color:#1a1f3d;border-color:var(--gold);font-weight:700}
+.steps li.past{color:var(--ok);border-color:var(--ok)}
+.msg{min-height:1.7em;margin:10px 0 0;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14.5px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+
+/* ① 학익진 */
+#hak-svg{width:100%;max-height:min(460px,calc(100vh - 290px));margin:0 auto}
+.fire{stroke:#ffb347;stroke-width:3;stroke-linecap:round;stroke-dasharray:6 8;animation:fire .6s linear infinite}
+@keyframes fire{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.fire{animation:none}}
+.jp.hit use{opacity:.35}
+
+/* ② 울돌목 */
+.slider{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}
+.slider label{font-weight:700}
+.slider input[type=range]{flex:1 1 220px;min-width:0;accent-color:var(--gold);height:32px}
+.slider output{min-width:7.5em;color:var(--gold);font-family:var(--serif);font-weight:700}
+.flow-arrow{transition:opacity .2s}
+
+/* ③ 거북선 */
+#gb-svg .part{transition:opacity .45s, transform .45s}
+#gb-svg .part.off{opacity:0;transform:translateY(-14px)}
+@media (prefers-reduced-motion:reduce){#gb-svg .part{transition:none}}
+
+/* ④ 뒤집는 카드 */
+.flips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.flip{position:relative;min-height:220px;border:0;padding:0;background:none;text-align:left;perspective:900px}
+.flip-in{position:absolute;inset:0;transition:transform .55s;transform-style:preserve-3d}
+.flip[aria-pressed="true"] .flip-in{transform:rotateY(180deg)}
+.flip-f,.flip-b{position:absolute;inset:0;border-radius:16px;padding:14px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;overflow:auto}
+.flip-f{background:linear-gradient(160deg,#1d3563,#0e2244);border:2px solid var(--gold);align-items:center;justify-content:center;text-align:center;gap:6px}
+.flip-f .ico{font-size:34px;line-height:1}
+.flip-f b{font-family:var(--serif);font-size:19px}
+.flip-f small{color:var(--muted);font-size:13.5px}
+.flip-b{background:#f8f3e6;color:#1a1f3d;transform:rotateY(180deg);font-size:14.5px;line-height:1.55;gap:6px}
+.flip-b b{font-family:var(--serif);color:#8a2c1f}
+.flip-b p{margin:0}
+.flip-b .jo{border-left:4px solid #2c63b8;padding-left:7px}
+.flip-b .jp{border-left:4px solid #d6453a;padding-left:7px}
+@media (prefers-reduced-motion:reduce){.flip-in{transition:none}}
+
+/* ⑤ 지도 */
+#map-svg{width:100%}
+.map-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.swipe{display:none;margin:0 0 6px;text-align:center;font-size:14px;color:var(--muted)}
+.spot{cursor:pointer}
+.spot circle.dot{transition:r .2s}
+.spot:hover circle.dot,.spot:focus-visible circle.dot,.spot.on circle.dot{r:13}
+.spot.dim{opacity:.22}
+.spot:focus{outline:none}
+.spot:focus-visible circle.ring{stroke:var(--gold);stroke-width:4}
+.map-info{background:rgba(3,10,26,.6);border:1px solid var(--line);border-radius:14px;padding:12px 15px;margin-top:10px;min-height:88px}
+.map-info b{font-family:var(--serif);color:var(--gold);font-size:18px}
+
+/* ⑥ 군량 */
+.grain{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:center}
+.store{position:relative;height:190px;border:3px solid #8a5a32;border-top-width:14px;border-radius:6px 6px 10px 10px;background:rgba(3,10,26,.6);overflow:hidden}
+.store-fill{position:absolute;left:0;right:0;bottom:0;height:0;background:repeating-linear-gradient(0deg,#e8c26a 0 8px,#d9ac4c 8px 16px);transition:height .5s}
+.store-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:24px;font-weight:700;text-shadow:0 2px 6px #000}
+.grain-stats{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15.5px;color:var(--muted)}
+.grain-stats b{color:var(--cream)}
+.grain-log{list-style:none;margin:10px 0 0;padding:0;font-size:15px;max-height:150px;overflow:auto}
+.grain-log li{padding:4px 0;border-bottom:1px dashed var(--line)}
+
+/* ⑦ 일기 */
+.diary-form{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}
+.diary-form label{display:flex;flex-direction:column;gap:4px;font-weight:700;font-size:15.5px}
+.diary-form .full{grid-column:1/-1}
+.diary-form input,.diary-form select,.diary-form textarea{background:rgba(248,243,230,.95);color:#1a1f3d;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font-weight:400;min-height:44px}
+.diary-form textarea{min-height:80px;resize:vertical}
+.diary-page{margin-top:14px;background:#efe3c4;color:#2b1d0e;border-radius:6px;padding:22px 24px;font-family:var(--serif);font-size:17px;line-height:1.9;
+  box-shadow:inset 0 0 30px rgba(120,80,30,.35),0 6px 18px rgba(0,0,0,.4);border-left:10px solid #7a4b28}
+.diary-page h4{margin:0 0 4px;font-size:20px;color:#7a2416}
+.diary-page .w{color:#555;font-size:15px}
+.diary-page p{white-space:pre-wrap;margin:.4em 0}
+
+/* ⑧ 퀴즈 */
+.quiz{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:14px;counter-reset:q}
+.quiz>li{background:rgba(3,10,26,.55);border:1px solid var(--line);border-radius:14px;padding:14px}
+.quiz .q{font-weight:700;margin:0 0 8px}
+.quiz .q::before{counter-increment:q;content:"Q" counter(q) ". ";color:var(--gold)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:1px solid var(--line);background:rgba(248,243,230,.08);border-radius:12px;padding:8px 14px;min-height:44px;text-align:left}
+.opts button:hover:not(:disabled){background:rgba(242,193,78,.18)}
+.opts button.right{background:var(--ok);color:#06231a;border-color:var(--ok);font-weight:700}
+.opts button.wrong{background:var(--bad);color:#2a0805;border-color:var(--bad)}
+.opts button:disabled{cursor:default}
+.explain{margin:8px 0 0;font-size:15.5px}
+.score{font-family:var(--serif);font-size:20px;font-weight:700;margin-top:14px}
+.trophy{font-size:44px;display:block;text-align:center;animation:pop .6s}
+@keyframes pop{from{transform:scale(.2)}to{transform:scale(1)}}
+
+/* 마무리 */
+.sum{padding-left:22px;margin:6px 0 0}
+.sum li{margin-bottom:6px}
+.think{counter-reset:t;list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}
+.think li{background:rgba(3,10,26,.55);border:1px solid var(--line);border-radius:12px;padding:10px 14px 10px 50px;position:relative}
+.think li::before{counter-increment:t;content:counter(t);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--sea);color:#04202a;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* 돌아가기 */
+.return-btn{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;max-width:calc(100vw - 32px);
+  border:2px solid #1a1f3d;box-shadow:0 6px 18px rgba(0,0,0,.45);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.has-return{padding-bottom:76px}
+
+.refs{padding-left:22px;margin:0}
+.refs li{margin-bottom:6px}
+.site-foot{text-align:center;color:var(--muted);padding:18px 16px 28px;font-size:14px;border-top:4px solid var(--gold);background:rgba(3,10,26,.7)}
+
+@media (max-width:760px){
+  .ach-grid{grid-template-columns:minmax(0,1fr)}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .timeline{grid-template-columns:1fr}
+  .flips{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){
+  body{font-size:16.5px}
+  .sec{padding:20px 15px;border-radius:18px}
+  .sec>h2{font-size:22px}
+  .stage{padding:6px}
+  .ach-card{padding:15px}
+  .fact b{font-size:17px}
+  .pill button{padding:8px 12px}
+  .subnav a{padding:0 11px;font-size:15px}
+  .flips{grid-template-columns:minmax(0,1fr)}
+  .flip{min-height:200px}
+  .grain{grid-template-columns:minmax(0,1fr)}
+  .store{height:130px;max-width:220px;margin:0 auto;width:100%}
+  .diary-form{grid-template-columns:minmax(0,1fr)}
+  .diary-page{padding:18px 16px}
+  #map-svg{width:680px;max-width:none}
+  .swipe{display:block}
+}
+@media print{
+  body{background:#fff!important;color:#111;font-size:11.5pt}
+  body::before{display:none}
+  .nav,.btn,.return-btn,.pill,.back,.ach-play,.row,.slider,.diary-form,.opts button:not(.right){display:none!important}
+  .sec,.ach-card,.fact,.stage,.key,.ach-why,.quiz>li,.think li,.map-info{background:#fff;border-color:#999;color:#111;break-inside:avoid;backdrop-filter:none}
+  .ach-card.ach-top{border:2px solid #c9a227;box-shadow:none}
+  .hero .lead,.note,.ach-year,.ach-card figcaption small,.group-head p,.fact small,.grain-stats{color:#333}
+  .ach-card h3,.sec h3,.fact span,.timeline b,.group-head span,.ach-why b,.map-info b{color:#111}
+  a{color:#111}
+  .ach-grid{display:block}
+  .ach-card{margin-bottom:6mm}
+  .flips{grid-template-columns:1fr 1fr}
+  .flip{min-height:0;break-inside:avoid}
+  .flip-in{position:static;transform:none!important}
+  .flip-f{display:none}
+  .flip-b{position:static;transform:none;border:1px solid #999}
+  .ach-tag,.ach-rank,.num,.ach-kind,.cover-ship,.stage svg,.store{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .swipe{display:none!important}
+  #map-svg{width:100%!important}
+  .site-foot{background:#fff;color:#333}
+  .ach-card figure img{background:none}
+}
+</style>
+<script>function imgFail(img){var f=img.closest('figure');if(f){f.classList.add('ach-failed');}}</script>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <p class="kicker">초등 역사 학습 자료</p>
+  <h1>바다를 지킨 장군, 이순신</h1>
+  <p class="lead">나라가 큰 위기에 빠졌을 때, 함께 싸운 장수와 수군(바다를 지키는 군대), 백성과 힘을 모아 우리 바다를 지켜 낸 장군이 있어요. 거북선을 타고 이순신을 만나러 가 보아요.</p>
+
+  <!-- 표지 그림: 직접 그린 거북선 (복원 모형과 옛 그림을 바탕으로 단순하게 그린 상상도) -->
+  <svg class="cover-ship" viewBox="0 0 1000 330" role="img" aria-labelledby="cover-t">
+    <title id="cover-t">파도 위를 나아가는 거북선 그림. 등에 쇠못이 꽂힌 지붕과 앞쪽의 용머리가 보여요.</title>
+    <defs>
+      <linearGradient id="cv-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2146" stop-opacity="0"/><stop offset="1" stop-color="#16416f"/></linearGradient>
+      <linearGradient id="cv-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b6b86"/><stop offset="1" stop-color="#06213f"/></linearGradient>
+      <linearGradient id="cv-roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5a32"/><stop offset="1" stop-color="#4e301a"/></linearGradient>
+      <linearGradient id="cv-hull" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c3a20"/><stop offset="1" stop-color="#2f1c0e"/></linearGradient>
+      <pattern id="cv-hex" width="42" height="48.5" patternUnits="userSpaceOnUse" x="6" y="4">
+        <path d="M21 1 40 12v24L21 47 2 36V12Z" fill="none" stroke="#2b1a0c" stroke-width="2.4"/>
+        <path d="M21 8 34 15.5v17L21 40 8 32.5v-17Z" fill="#a06a3a" fill-opacity=".22"/>
+        <path d="M21 19.5l3.2 7h-6.4Z" fill="#d9d4c7"/>
+      </pattern>
+      <clipPath id="cv-roof-clip"><path d="M250 214C268 118 380 74 545 74S826 116 846 214Z"/></clipPath>
+    </defs>
+    <rect width="1000" height="330" fill="url(#cv-sky)"/>
+    <path d="M0 236 70 200 140 222 230 180 330 226H0Z M640 232 720 196 800 214 880 186 1000 222V236Z" fill="#0c2a4d"/>
+    <rect y="232" width="1000" height="98" fill="url(#cv-sea)"/>
+    <g stroke="#2f1c0e" stroke-width="7" stroke-linecap="round">
+      <path d="M330 262 300 312M400 266 372 316M470 268 444 318M540 268 516 318M610 268 588 318M680 266 660 316M750 262 732 312"/>
+    </g>
+    <path d="M205 214H872L846 262Q560 286 262 262Z" fill="url(#cv-hull)"/>
+    <path d="M232 238H858M248 252H850" stroke="#1f1208" stroke-width="2" opacity=".7"/>
+    <rect x="232" y="200" width="628" height="20" fill="#1f6b52"/>
+    <path d="M232 200h628v4H232ZM232 216h628v4H232Z" fill="#c0392b"/>
+    <g fill="#120a04">
+      <rect x="300" y="203" width="14" height="13" rx="2"/><rect x="380" y="203" width="14" height="13" rx="2"/><rect x="460" y="203" width="14" height="13" rx="2"/>
+      <rect x="540" y="203" width="14" height="13" rx="2"/><rect x="620" y="203" width="14" height="13" rx="2"/><rect x="700" y="203" width="14" height="13" rx="2"/><rect x="780" y="203" width="14" height="13" rx="2"/>
+    </g>
+    <path d="M250 214C268 118 380 74 545 74S826 116 846 214Z" fill="url(#cv-roof)"/>
+    <rect x="240" y="60" width="620" height="160" fill="url(#cv-hex)" clip-path="url(#cv-roof-clip)"/>
+    <path d="M250 214C268 118 380 74 545 74S826 116 846 214" fill="none" stroke="#2b1a0c" stroke-width="5"/>
+    <path d="M300 150C360 104 440 90 545 90S740 104 800 150" fill="none" stroke="#c9a227" stroke-width="3" stroke-dasharray="2 9" opacity=".8"/>
+    <g fill="#d9d4c7" stroke="#6d6a62" stroke-width="1">
+      <path d="M300 136l5-14 5 14Z M340 112l5-14 5 14Z M385 96l5-14 5 14Z M432 86l5-14 5 14Z M480 80l5-14 5 14Z M528 77l5-14 5 14Z M576 78l5-14 5 14Z M624 82l5-14 5 14Z M672 90l5-14 5 14Z M718 102l5-14 5 14Z M762 118l5-14 5 14Z M800 140l5-14 5 14Z"/>
+    </g>
+    <path d="M820 100V40" stroke="#2f1c0e" stroke-width="4"/>
+    <path d="M822 42h40l-10 12 10 12h-40Z" fill="#c0392b"/>
+    <path d="M770 92V50" stroke="#2f1c0e" stroke-width="4"/>
+    <path d="M772 52h30l-8 9 8 9h-30Z" fill="#f2c14e"/>
+    <path d="M846 206q34-4 46-30q8 20-10 40Z" fill="#7a4b28" stroke="#2b1a0c" stroke-width="3"/>
+    <g stroke-linecap="round" fill="none">
+      <path d="M226 134C236 116 252 106 272 108" stroke="#f2c14e" stroke-width="7"/>
+      <path d="M212 132C218 112 232 98 252 96" stroke="#f2c14e" stroke-width="6"/>
+    </g>
+    <g stroke="#2b1a0c" stroke-width="3" stroke-linejoin="round">
+      <path d="M244 160L262 140L262 158L280 146L276 166L292 160L280 182L250 182Z" fill="#f2c14e"/>
+      <path d="M258 214C244 196 238 178 246 160L274 168C266 186 268 200 278 214Z" fill="#b5462f"/>
+      <path d="M154 154L190 160C200 166 214 170 232 172C216 176 200 178 186 178L160 184Z" fill="#3a0e08"/>
+      <path d="M246 162C246 142 232 130 214 130C198 130 186 136 172 138L150 140C144 144 146 152 154 154L190 160C200 166 214 170 232 172Z" fill="#c4553b"/>
+      <path d="M232 172C216 176 200 178 186 178L160 184C156 188 158 194 166 194C190 194 214 192 244 184Z" fill="#a83a26"/>
+      <circle cx="210" cy="144" r="6" fill="#f8f3e6"/>
+      <circle cx="208" cy="144" r="2.6" fill="#1a0d06" stroke="none"/>
+      <path d="M198 136C204 130 214 130 222 134" fill="none"/>
+    </g>
+    <path d="M160 155l4 7 4-6ZM174 158l4 7 4-6ZM188 161l4 7 4-6ZM166 183l4-7 4 6ZM182 181l4-7 4 6Z" fill="#f8f3e6"/>
+    <circle cx="156" cy="145" r="2.4" fill="#2b1a0c"/>
+    <path d="M154 150C140 142 132 148 122 138" fill="none" stroke="#f2c14e" stroke-width="3" stroke-linecap="round"/>
+    <g fill="#e8e4da" opacity=".55">
+      <circle cx="138" cy="172" r="10"/><circle cx="114" cy="168" r="14"/><circle cx="88" cy="175" r="11"/>
+    </g>
+    <g fill="none" stroke="#7fd6d3" stroke-width="3" stroke-linecap="round" opacity=".55">
+      <path d="M0 262c30-10 60-10 90 0s60 10 90 0"/><path d="M820 270c30-10 60-10 90 0s60 10 90 0"/>
+      <path d="M60 300c30-10 60-10 90 0s60 10 90 0"/><path d="M340 306c30-10 60-10 90 0s60 10 90 0"/><path d="M700 300c30-10 60-10 90 0s60 10 90 0"/>
+    </g>
+    <text x="996" y="324" text-anchor="end" font-size="13" fill="#cdd6e6" opacity=".8">그림: 복원 모형을 참고해 단순하게 그린 상상도</text>
+  </svg>
+</header>
+
+<nav class="nav" aria-label="자료 차례">
+  <ul class="subnav">
+    <li><a href="#who">이순신은 누구일까?</a></li>
+    <li><a href="#top20">업적 TOP 20</a></li>
+    <li><a href="#lab">직접 해 보기</a></li>
+    <li><a href="#s8">퀴즈</a></li>
+    <li><a href="#end">마무리</a></li>
+    <li><a href="#refs">참고 자료</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ───────── 이순신은 누구일까? ───────── -->
+<section class="group" id="who">
+  <div class="group-head">
+    <span>첫째 묶음</span>
+    <h2>이순신은 누구일까?</h2>
+    <p>이 자료에 나오는 날짜는 모두 음력(달의 모양을 기준으로 한 옛날 달력)이에요. 나이는 태어나자마자 한 살로 치는 '세는 나이'로 적었어요.</p>
+  </div>
+
+  <div class="sec">
+    <h2>바다를 지킨 장군의 일생</h2>
+    <p>이순신은 1545년에 한양(지금의 서울) 건천동에서 태어났어요. 어렸을 때 친구들과 나무로 화살을 만들어 전쟁놀이를 하곤 했대요. 같은 마을에 살던 류성룡은 훗날 이 모습을 『징비록』이라는 책에 남겼어요.</p>
+    <p>이순신은 28세 때 처음 무과(무관을 뽑는 시험)를 보다가 말에서 떨어져 왼쪽 다리를 다치는 바람에 떨어졌어요. 하지만 포기하지 않고 연습해서 4년 뒤인 1576년, 32세에 무과에 붙었어요. 그 뒤 북쪽 국경과 남쪽 바닷가에서 여러 벼슬을 지냈어요.</p>
+    <p>북쪽 녹둔도를 지킬 때에는 여진족의 공격을 막아 냈지만, 피해가 났다는 이유로 벌을 받기도 했어요. 늘 칭찬만 받은 것이 아니라 억울하고 힘든 일도 여러 번 겪었어요.</p>
+    <p>1591년, 47세의 이순신은 전라좌수사(전라도 왼쪽 바다를 지키는 수군 대장)가 되었어요. 이순신은 곧 일본이 쳐들어올 것에 대비해 배를 만들고 무기와 군사를 미리 갖추었어요. 이듬해인 1592년, 정말로 일본이 쳐들어오면서 임진왜란이 일어났어요.</p>
+    <p>이순신은 이억기, 원균 같은 장수들과 힘을 합쳐 바다에서 큰 싸움을 잇달아 이겼어요. 그러나 1597년에는 모함을 받아 감옥에 갇히고, 백의종군(벼슬 없이 군대를 따라가 싸움)을 하기도 했어요. 그리고 1598년 11월 노량 바다에서 일본 수군과 마지막으로 싸우다가 총탄을 맞고 54세로 세상을 떠났어요.</p>
+
+    <div class="facts">
+      <div class="fact"><span>이름</span><b>이순신(李舜臣)</b><small>자(어른이 되어 부르는 이름)는 여해</small></div>
+      <div class="fact"><span>본관</span><b>덕수</b><small>집안의 뿌리가 된 곳</small></div>
+      <div class="fact"><span>태어나고 세상을 떠난 해</span><b>1545년 ~ 1598년</b><small>세는 나이로 54세</small></div>
+      <div class="fact"><span>시호</span><b>충무(忠武)</b><small>세상을 떠난 뒤 나라에서 내린 이름</small></div>
+      <div class="fact"><span>주요 벼슬 ①</span><b>전라좌수사</b><small>1591년부터</small></div>
+      <div class="fact"><span>주요 벼슬 ②</span><b>삼도수군통제사</b><small>경상·전라·충청 세 도의 수군을 모두 이끄는 대장</small></div>
+    </div>
+
+    <h3>한눈에 보는 연표</h3>
+    <ol class="timeline">
+      <li><b>1545</b>한양 건천동에서 태어나요.</li>
+      <li><b>1576</b>32세에 무과에 붙어 무관이 돼요.</li>
+      <li><b>1587</b>녹둔도에서 여진족을 막았지만 벌을 받아 첫 백의종군을 해요.</li>
+      <li><b>1591</b>전라좌수사가 되어 전쟁에 대비해요.</li>
+      <li><b>1592</b>임진왜란이 일어나요. 옥포·사천·한산도·부산포에서 이겨요.</li>
+      <li><b>1592</b>5월부터 『난중일기』를 쓰기 시작해요.</li>
+      <li><b>1593</b>처음으로 삼도수군통제사가 돼요.</li>
+      <li><b>1597</b>감옥에 갇혔다가 다시 통제사가 되어 명량에서 이겨요.</li>
+      <li><b>1598</b>고금도로 진영을 옮기고, 노량해전에서 싸우다 세상을 떠나요.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────── 대표 업적 TOP 20 ───────── -->
+<section class="group" id="top20">
+  <div class="group-head">
+    <span>둘째 묶음</span>
+    <h2>대표 업적 TOP 20</h2>
+    <p class="rule">나라를 지키는 데 얼마나 큰 힘이 되었는지, 그리고 지금까지 어떤 뜻으로 이어지는지를 생각해서 <b>이 자료에서 정한 순서</b>예요. 나라에서 정한 공식 순위는 아니에요.</p>
+    <div class="tag-legend" aria-label="분야 태그"><span class="ach-tag t-sea">해전</span><span class="ach-tag t-ship">배와 무기</span><span class="ach-tag t-rec">기록</span><span class="ach-tag t-lead">리더십</span><span class="ach-tag t-people">백성 사랑</span><span class="ach-tag t-def">국방</span></div>
+  </div>
+
+  <div class="ach-grid">
+  <article class="ach-card ach-top" id="ach-1">
+    <header><span class="ach-rank">1<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1592년</span></div></header>
+    <h3>한산도대첩</h3>
+    <p>1592년, 일본은 바다와 땅으로 함께 밀고 올라와 조선을 차지하려고 했어요. 일본 수군 장수 와키자카는 배 73척을 이끌고 견내량이라는 좁은 바닷길에 머물러 있었어요. 이순신은 전라우수사 이억기와 함께 배 48척을 모으고, 경상우수사 원균의 배 7척과 힘을 합쳐 모두 55척(척은 배를 세는 단위)으로 나아갔어요. 견내량은 좁고 바위가 많아서 판옥선(조선 수군의 크고 튼튼한 싸움배)이 마음껏 움직이기 어려웠어요. 그래서 7월 8일, 판옥선 5~6척이 먼저 싸움을 걸었다가 물러나는 척하며 일본 배들을 넓은 한산도 앞바다로 끌어냈어요. 기다리던 조선 배들은 학이 날개를 편 모양인 학익진으로 적을 둘러싸고, 총통(화약의 힘으로 쏘는 대포)을 한꺼번에 쏘았어요. 그 결과 일본 배 47척을 부수고 12척을 붙잡았어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 일본 수군의 큰 힘이 꺾여서, 바닷길로 군사와 식량을 나르려던 일본의 계획이 무너졌어요. 조선 수군이 남해 바다를 지키게 되었고, 이 싸움은 진주성대첩·행주대첩과 함께 임진왜란 3대첩으로 불려요.</div>
+    <div class="ach-play"><a class="btn play" href="#s1">🎮 직접 해 보기<span>① 학익진을 펼쳐라</span></a></div>
+    <figure id="fig-1"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Korea-Tongyeong-Hansan_Island-Overview-01.jpg/960px-Korea-Tongyeong-Hansan_Island-Overview-01.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="640" height="430" alt="나무가 우거진 섬과 잔잔한 푸른 바다가 보이는 통영 한산도 앞바다 풍경" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 한산도대첩 Battle of Hansan Island</span><a href="https://commons.wikimedia.org/w/index.php?search=%ED%95%9C%EC%82%B0%EB%8F%84%EB%8C%80%EC%B2%A9%20Battle%20of%20Hansan%20Island" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">간접 자료</span> 통영 한산도 앞바다의 오늘날 모습이에요. 한산도대첩이 벌어진 바다 근처예요.<small>출처: Asfreeas · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Korea-Tongyeong-Hansan_Island-Overview-01.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card ach-top" id="ach-2">
+    <header><span class="ach-rank">2<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1597년</span></div></header>
+    <h3>명량해전</h3>
+    <p>1597년, 일본이 다시 쳐들어와 정유재란이 일어났어요. 그해 7월 칠천량 싸움에서 조선 수군이 크게 져서 배가 거의 다 사라졌어요. 다시 삼도수군통제사가 된 이순신에게 남은 배는, 칠천량에서 배설 장군이 빼내 온 12척뿐이었어요. 여기에 백성이 가져온 배 1척이 더해져 13척이 되었어요. 이순신은 일본 수군이 서해로 올라가는 길목인 울돌목(명량)을 지키기로 했어요. 울돌목은 폭이 좁고, 물살이 아주 빠르며, 물이 흐르는 방향도 바뀌는 바다예요. 9월 16일, 일본 배 133척이 몰려왔지만 이순신이 맨 앞에서 버티고 안위, 김응함 같은 장수들이 뒤이어 달려들었어요. 바뀐 물살 때문에 수가 많은 일본 배들은 줄을 맞추기 어려웠고, 조선 수군은 31척을 부쉈어요. 그러자 일본 수군은 물러났어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 열 배가 넘는 적을 막아 내어 일본 수군이 서해로 올라가는 길을 막았어요. 거의 무너졌던 조선 수군이 다시 일어설 수 있게 해 준 싸움이에요.</div>
+    <div class="ach-play"><a class="btn play" href="#s2">🎮 직접 해 보기<span>② 울돌목의 물살</span></a></div>
+    <figure id="fig-2"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/%EC%9A%B8%EB%8F%8C%EB%AA%A9.jpg/960px-%EC%9A%B8%EB%8F%8C%EB%AA%A9.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="640" height="360" alt="다리 기둥 옆으로 바닷물이 소용돌이치며 빠르게 흐르는 울돌목" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 명량해전 울돌목 Battle of Myeongnyang Uldolmok</span><a href="https://commons.wikimedia.org/w/index.php?search=%EB%AA%85%EB%9F%89%ED%95%B4%EC%A0%84%20%EC%9A%B8%EB%8F%8C%EB%AA%A9%20Battle%20of%20Myeongnyang%20Uldolmok" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">간접 자료</span> 진도대교 아래 울돌목이에요. 지금도 바닷물이 소용돌이치며 아주 빠르게 흘러요.<small>출처: Jangg8962 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%EC%9A%B8%EB%8F%8C%EB%AA%A9.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card ach-top" id="ach-3">
+    <header><span class="ach-rank">3<small>위</small></span><div class="ach-meta"><span class="ach-tag t-ship">배와 무기</span><span class="ach-year">1592년</span></div></header>
+    <h3>거북선</h3>
+    <p>거북선은 이순신이 처음 생각해 낸 배는 아니에요. 태종 때인 1413년의 실록(나라의 일을 날마다 적은 기록)에도 거북선 이야기가 나와요. 하지만 그 뒤 오랫동안 잘 쓰이지 않았어요. 그때 적들은 상대 배에 뛰어올라 칼로 싸우는 것을 잘했어요. 이순신은 전쟁에 대비해 이런 싸움을 막을 수 있는 거북선을 새로 만들었어요. 판옥선 위를 거북 등처럼 판자로 덮고, 지붕에는 칼과 송곳 같은 쇠못을 꽂아 적이 올라타지 못하게 했어요. 앞에는 용머리를 달아 그 입으로 총통을 쏘았어요. 거북선은 1592년 5월 사천해전에서 처음 싸움에 나가 맨 앞에서 적의 배들 사이로 돌진했어요. 거북선을 만드는 데에는 군관 나대용 같은 사람들의 공도 컸어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 적이 배에 올라타서 싸우는 방법을 쓸 수 없게 만든 배예요. 거북선이 앞장서서 적의 줄을 흐트러뜨리면, 뒤따르는 판옥선들이 더 쉽게 싸울 수 있었어요.</div>
+    <div class="ach-play"><a class="btn play" href="#s3">🎮 직접 해 보기<span>③ 거북선을 만들어 봐요</span></a><a class="btn play" href="#s4">🎮 직접 해 보기<span>④ 판옥선과 일본 배</span></a></div>
+    <figure id="fig-3"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Korea-Tongyeong_Port-Turtle_ship_replica-03.jpg/960px-Korea-Tongyeong_Port-Turtle_ship_replica-03.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="640" height="427" alt="뱃머리에 용머리를 달고 지붕에 뾰족한 쇠못이 촘촘히 박힌 거북선 복원 모형" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 거북선 Turtle ship Geobukseon</span><a href="https://commons.wikimedia.org/w/index.php?search=%EA%B1%B0%EB%B6%81%EC%84%A0%20Turtle%20ship%20Geobukseon" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">현대 복원</span> 통영 바닷가에 떠 있는 거북선 복원 모형이에요. 이순신 때 거북선의 정확한 모습은 전하지 않아서, 옛 기록을 바탕으로 만들었어요.<small>출처: Junho Jung(Flickr) · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Korea-Tongyeong_Port-Turtle_ship_replica-03.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card" id="ach-4">
+    <header><span class="ach-rank">4<small>위</small></span><div class="ach-meta"><span class="ach-tag t-rec">기록</span><span class="ach-year">1592~1598년</span></div></header>
+    <h3>난중일기</h3>
+    <p>이순신은 임진왜란이 일어난 다음 달인 1592년 5월 1일부터, 세상을 떠나기 바로 전 달인 1598년 10월 7일까지 거의 날마다 일기를 썼어요. 일기에는 싸움 이야기만 있는 것이 아니에요. 군대 안의 생활, 나라를 걱정하는 마음, 가족과 친척, 부하 장수들 이야기, 상을 주고 벌을 준 일까지 솔직하게 적혀 있어요. 처음에는 이름이 없던 일기였는데, 1795년 정조 임금 때 이순신의 글을 모아 책을 만들면서 『난중일기』라는 이름이 붙었어요. &quot;난중&quot;은 &quot;전쟁 중&quot;이라는 뜻이에요. 이순신이 손으로 직접 쓴 일기 7권은 지금 충청남도 아산 현충사에 보관되어 있어요. 1962년에 국보(나라의 보물)가 되었고, 2013년에는 유네스코 세계기록유산(온 세계가 함께 지켜야 할 기록)이 되었어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 전쟁을 직접 이끈 장군이 그때그때 쓴 기록이라, 임진왜란을 공부하는 데 꼭 필요한 자료예요. 위대한 장군도 걱정하고 슬퍼하던 한 사람이었다는 것을 알려 줘요.</div>
+    <div class="ach-play"><a class="btn play" href="#s7">🎮 직접 해 보기<span>⑦ 나도 난중일기</span></a></div>
+    <figure id="fig-4"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 난중일기 Nanjung Ilgi</span><a href="https://commons.wikimedia.org/w/index.php?search=%EB%82%9C%EC%A4%91%EC%9D%BC%EA%B8%B0%20Nanjung%20Ilgi" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-5">
+    <header><span class="ach-rank">5<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1592년</span></div></header>
+    <h3>옥포해전</h3>
+    <p>1592년 4월, 일본군이 부산으로 쳐들어와 빠르게 올라갔어요. 경상도 바다를 지키던 수군은 거의 무너졌고, 경상우수사 원균은 이영남을 보내 이순신에게 도움을 청했어요. 이순신은 장수들과 의논한 끝에 경상도 바다로 나가기로 했어요. 5월 4일, 판옥선 24척과 협선(작은 배) 15척, 포작선(고기잡이배) 46척, 모두 85척이 여수를 떠나 가는 길에 원균의 배들과 만났어요. 5월 7일, 옥포에 일본 배 30여 척이 머물러 있는 것을 찾아냈어요. 일본군은 땅에 올라가 마을을 빼앗고 있다가 깜짝 놀라 도망치려 했어요. 조선 수군은 이들을 에워싸고 총통과 불화살을 쏘아 일본 배 26척을 부쉈어요. 그리고 일본군에게 붙잡혀 있던 사람 3명을 구했어요. 이어서 합포와 적진포에서도 일본 배를 물리쳤어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 임진왜란이 일어난 뒤 조선이 바다에서 처음으로 크게 이긴 싸움이에요. 땅에서 계속 지고 있던 때라, 조선 사람들에게 &quot;싸워서 이길 수 있다&quot;는 용기를 주었어요.</div>
+    <div class="ach-play"><a class="btn play" href="#s5">🎮 직접 해 보기<span>⑤ 해전 지도 여행</span></a></div>
+    <figure id="fig-5"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/MSC_container_ship_at_Okpo_Bay.jpg/960px-MSC_container_ship_at_Okpo_Bay.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="640" height="425" alt="안개 낀 옥포만 바다 위를 큰 컨테이너선이 지나가고 뒤로 섬이 보이는 풍경" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 옥포해전 Battle of Okpo</span><a href="https://commons.wikimedia.org/w/index.php?search=%EC%98%A5%ED%8F%AC%ED%95%B4%EC%A0%84%20Battle%20of%20Okpo" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">간접 자료</span> 거제 옥포만의 오늘날 모습이에요. 옥포해전이 벌어진 바다로, 지금은 큰 배가 드나드는 곳이에요.<small>출처: WaffenSS · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:MSC_container_ship_at_Okpo_Bay.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card" id="ach-6">
+    <header><span class="ach-rank">6<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1598년</span></div></header>
+    <h3>노량해전</h3>
+    <p>1598년 8월, 전쟁을 일으킨 도요토미 히데요시가 죽자 일본군은 조선에서 물러가려고 했어요. 이순신은 명나라 수군 장수 진린과 함께 조·명 연합 수군을 이루어 물러가는 일본군을 막으려 했어요. 진린은 처음에 싸움을 피하려 했지만, 이순신이 설득해 함께 싸우게 되었어요. 11월 18일 밤, 일본 배 500여 척이 노량 바다에 모였어요. 이순신은 200여 척의 조·명 연합 수군을 이끌고 맞섰어요. 19일 새벽까지 이어진 싸움에서 일본 배 200여 척이 불타거나 부서졌어요. 그런데 도망치는 일본 배를 뒤쫓던 이순신이 총탄을 맞고 쓰러졌어요. 이순신은 &quot;싸움이 급하니 내가 죽었다는 말을 하지 말라&quot;는 말을 남기고 숨을 거두었어요. 이 싸움에서 명나라 장수 등자룡과 조선의 이영남, 방덕룡 등 많은 장수도 목숨을 잃었어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 임진왜란과 정유재란 7년 전쟁에서 바다의 마지막 싸움이에요. 조선과 명나라 수군이 힘을 합쳐 싸웠고, 이 싸움을 끝으로 전쟁이 막을 내렸어요.</div>
+    <div class="ach-play"><a class="btn play" href="#s5">🎮 직접 해 보기<span>⑤ 해전 지도 여행</span></a></div>
+    <figure id="fig-6"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/77/Northern_view_of_Gwaneumpo_at_Yiraksa.JPG/960px-Northern_view_of_Gwaneumpo_at_Yiraksa.JPG?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="640" height="480" alt="소나무 사이로 흐린 하늘 아래 잔잔한 관음포 바다와 작은 섬들이 보이는 풍경" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 노량해전 관음포 Battle of Noryang</span><a href="https://commons.wikimedia.org/w/index.php?search=%EB%85%B8%EB%9F%89%ED%95%B4%EC%A0%84%20%EA%B4%80%EC%9D%8C%ED%8F%AC%20Battle%20of%20Noryang" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">간접 자료</span> 남해 이락사 근처에서 바라본 관음포 바다예요. 노량해전 때 이순신이 마지막으로 일본 배를 뒤쫓던 곳이에요.<small>출처: RYU Cheol (Ryuch) · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Northern_view_of_Gwaneumpo_at_Yiraksa.JPG" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card" id="ach-7">
+    <header><span class="ach-rank">7<small>위</small></span><div class="ach-meta"><span class="ach-tag t-lead">리더십</span><span class="ach-year">1591년</span></div></header>
+    <h3>전쟁 전 철저한 준비</h3>
+    <p>이순신은 북쪽 국경과 여러 고을에서 벼슬을 지내며 경험을 쌓았어요. 1589년, 같은 마을에서 자란 류성룡이 이순신을 나라에 추천했어요. 그리고 1591년, 47세의 이순신은 전라좌수사(전라도 왼쪽 바다를 지키는 수군 대장)가 되었어요. 그때 일본이 곧 쳐들어올지 모른다는 걱정이 있었어요. 이순신은 여수에 있던 좌수영(수군 본부)을 중심으로 싸움배를 새로 만들고, 무기와 군사를 미리 갖추었어요. 군량(군사가 먹을 양식)을 마련하려고 바다의 섬에 둔전(군대가 직접 농사짓는 땅)을 만들자고 조정에 청하기도 했어요. 거북선도 이렇게 전쟁을 준비하면서 만든 배예요. 이듬해 1592년 4월 정말로 일본이 쳐들어오자, 이순신의 수군은 곧바로 싸울 준비를 마칠 수 있었어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 전쟁이 나서야 허둥지둥하지 않고, 미리 배와 무기와 식량을 준비해 두었기 때문에 바다에서 잇달아 이길 수 있었어요. &quot;준비가 가장 큰 힘&quot;이라는 것을 보여 줘요.</div>
+    <figure id="fig-7"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 전라좌수영 여수 Jeolla Left Naval Headquarters Yeosu</span><a href="https://commons.wikimedia.org/w/index.php?search=%EC%A0%84%EB%9D%BC%EC%A2%8C%EC%88%98%EC%98%81%20%EC%97%AC%EC%88%98%20Jeolla%20Left%20Naval%20Headquarters%20Yeosu" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-8">
+    <header><span class="ach-rank">8<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1592년</span></div></header>
+    <h3>부산포해전</h3>
+    <p>부산포는 일본 수군이 배를 모아 두고 군사와 물건을 실어 나르던 근거지였어요. 이곳을 그대로 두면 일본군은 계속 바다를 건너 군사와 식량을 들여올 수 있었어요. 이순신은 이억기, 원균과 밤새 작전을 의논하고 부산포를 직접 치기로 했어요. 9월 1일, 160여 척의 조선 수군이 부산포 앞바다에 이르렀어요. 부산포에는 일본 배 470여 척이 줄지어 있었고, 일본군은 언덕에 올라가 총을 쏘며 맞섰어요. 여러 장수가 겁을 내 깊이 들어가기를 망설였지만, 이순신은 앞으로 나아가라고 재촉했어요. 녹도만호 정운 등이 앞장서서 싸웠고, 조선 수군은 하루 종일 싸워 일본 배 100여 척을 부쉈어요. 이 싸움에서 용감한 장수 정운이 목숨을 잃었어요. 날이 어두워지자 이순신은 땅으로 올라가지 않고 배를 돌렸어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 일본 수군의 근거지를 직접 공격해서, 일본이 바다를 마음 놓고 쓰지 못하게 만들었어요. 함께 싸운 장수들의 용기와 희생이 있었기에 가능했던 싸움이에요.</div>
+    <div class="ach-play"><a class="btn play" href="#s5">🎮 직접 해 보기<span>⑤ 해전 지도 여행</span></a></div>
+    <figure id="fig-8"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 부산포해전 Battle of Busan 1592</span><a href="https://commons.wikimedia.org/w/index.php?search=%EB%B6%80%EC%82%B0%ED%8F%AC%ED%95%B4%EC%A0%84%20Battle%20of%20Busan%201592" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-9">
+    <header><span class="ach-rank">9<small>위</small></span><div class="ach-meta"><span class="ach-tag t-lead">리더십</span><span class="ach-year">1597년</span></div></header>
+    <h3>무너진 수군 다시 세우기</h3>
+    <p>1597년, 이순신은 모함(나쁜 꾀로 남을 어려움에 빠뜨림)을 받아 감옥에 갇혔어요. 우의정 정탁이 적극적으로 변호해 준 덕분에 풀려났지만, 벼슬을 잃고 백의종군(벼슬 없이 군대를 따라가 싸움)을 해야 했어요. 남쪽으로 가는 길에 어머니가 세상을 떠났다는 소식까지 들었어요. 그해 7월 15일, 원균이 이끈 조선 수군이 칠천량에서 크게 져서 배와 군사 대부분을 잃었어요. 원균도 이 싸움에서 목숨을 잃었어요. 나라에서는 7월 22일 이순신을 다시 삼도수군통제사로 임명했어요. 이순신이 남쪽 바닷가를 두루 돌며 모은 것은 군사 120명과 배 12척뿐이었어요. 조정에서는 바다에서 싸우는 것을 말리기도 했지만, 이순신은 바다에서 싸우겠다고 마음먹고 흩어진 배와 군사, 무기를 다시 모았어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 가장 억울하고 슬픈 때에도 포기하지 않고 거의 사라진 수군을 다시 일으켰어요. 이 노력이 있었기에 두 달 뒤 명량해전에서 이길 수 있었어요.</div>
+    <figure id="fig-9"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/4/41/%ED%95%B4%EB%82%A8%EB%AA%85%EB%9F%89%EB%8C%80%EC%B2%A9%EB%B9%84.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" width="640" height="427" alt="단청이 칠해진 비각 안에 글자가 빼곡히 새겨진 커다란 돌비석이 서 있는 모습" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 명량대첩비 Myeongnyang Victory Monument</span><a href="https://commons.wikimedia.org/w/index.php?search=%EB%AA%85%EB%9F%89%EB%8C%80%EC%B2%A9%EB%B9%84%20Myeongnyang%20Victory%20Monument" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">후대 제작</span> 전라남도 해남에 있는 명량대첩비예요. 명량해전의 승리를 기리기 위해 조선 후기에 세운 비석이에요.<small>출처: 뭘로할까 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:%ED%95%B4%EB%82%A8%EB%AA%85%EB%9F%89%EB%8C%80%EC%B2%A9%EB%B9%84.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card" id="ach-10">
+    <header><span class="ach-rank">10<small>위</small></span><div class="ach-meta"><span class="ach-tag t-lead">리더십</span><span class="ach-year">1593년</span></div></header>
+    <h3>첫 삼도수군통제사와 한산도 통제영</h3>
+    <p>임진왜란 전에는 경상도, 전라도, 충청도의 수군이 따로따로 움직였어요. 그래서 싸울 때마다 여러 수군 대장이 서로 의논해야 했고, 지휘하기가 어려웠어요. 1593년, 이순신은 진영(군대가 머무는 곳)을 한산도로 옮겼어요. 한산도는 일본 수군이 전라도 바다로 가는 길을 막기 좋은 곳이었어요. 류성룡은 &quot;한산도를 잃으면 호남(전라도) 지방도 지킬 수 없다&quot;고 말하기도 했어요. 그해 8월, 나라에서는 세 도의 수군을 한꺼번에 이끄는 삼도수군통제사라는 벼슬을 새로 만들고, 이순신을 첫 통제사로 정했어요. 통제사가 머무는 진영을 통제영이라고 해요. 이순신은 한산도 통제영에서 군사를 훈련하고, 배와 무기를 늘리고, 군량을 모았어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 세 도의 수군이 한 사람의 지휘 아래 힘을 모을 수 있게 되었어요. 삼도수군통제사는 이후 300년 넘게 이어진 조선 수군의 가장 높은 대장 자리가 되었어요.</div>
+    <figure id="fig-10"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Korea-Tongyeong-Hansan_Island-Jeseungdang-01.jpg/960px-Korea-Tongyeong-Hansan_Island-Jeseungdang-01.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="640" height="430" alt="단청을 칠한 기와지붕 건물 앞마당을 사람들이 걸어 다니는 한산도 제승당" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 제승당 한산도 통제영 Jeseungdang Hansando</span><a href="https://commons.wikimedia.org/w/index.php?search=%EC%A0%9C%EC%8A%B9%EB%8B%B9%20%ED%95%9C%EC%82%B0%EB%8F%84%20%ED%86%B5%EC%A0%9C%EC%98%81%20Jeseungdang%20Hansando" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">간접 자료</span> 한산도에 있는 제승당이에요. 이순신의 한산도 통제영이 있던 곳에 세워진 건물로, 지금 건물은 훗날 다시 지은 것이에요.<small>출처: Asfreeas · <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Korea-Tongyeong-Hansan_Island-Jeseungdang-01.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card" id="ach-11">
+    <header><span class="ach-rank">11<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1592년</span></div></header>
+    <h3>사천해전</h3>
+    <p>옥포해전 뒤에도 일본 배들은 계속 서쪽으로 나아갔어요. 원균에게서 일본 배 10여 척이 사천 쪽으로 왔다는 소식을 들은 이순신은, 5월 29일 거북선을 앞세우고 23척의 배로 여수를 떠났어요. 노량 앞바다에서 원균의 배 3척과 만나 사천으로 갔어요. 사천 선창(배를 대는 곳)에는 일본 배 12척이 줄지어 있었어요. 마침 물이 빠지고 있어 큰 배가 움직이기 어려웠어요. 그래서 이순신은 물러나는 척하며 일본 배들을 넓은 바다로 끌어냈어요. 물이 다시 들어오자 거북선이 맨 먼저 적의 배들 사이로 돌진했고, 뒤따르는 배들이 총통과 화살을 쏘아 일본 배를 모두 부쉈어요. 이 싸움에서 거북선을 만드는 데 힘쓴 나대용 등이 다쳤고, 이순신도 왼쪽 어깨에 총탄을 맞았어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 거북선이 처음으로 실제 싸움에 나가 힘을 보여 준 해전이에요. 바닷물이 들고 나는 때를 살펴 싸운 이순신의 지혜도 알 수 있어요.</div>
+    <div class="ach-play"><a class="btn play" href="#s3">🎮 직접 해 보기<span>③ 거북선을 만들어 봐요</span></a></div>
+    <figure id="fig-11"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 사천해전 Battle of Sacheon 1592</span><a href="https://commons.wikimedia.org/w/index.php?search=%EC%82%AC%EC%B2%9C%ED%95%B4%EC%A0%84%20Battle%20of%20Sacheon%201592" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-12">
+    <header><span class="ach-rank">12<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1592년</span></div></header>
+    <h3>당포·당항포해전</h3>
+    <p>사천해전 뒤, 이순신은 쉬지 않고 일본 배를 찾아 나섰어요. 6월 2일, 당포에 일본 배 20여 척이 머물며 마을을 빼앗고 있다는 소식을 듣고 곧바로 달려갔어요. 조선 수군은 거북선을 앞세워 세게 공격했고, 일본 수군은 크게 졌어요. 이틀 뒤에는 전라우수사 이억기가 배 25척을 이끌고 와서 힘을 보탰어요. 6월 5일, 피란민(전쟁을 피해 떠도는 사람)이 일본 배들이 당항포로 숨었다고 알려 주었어요. 이순신, 이억기, 원균의 수군 51척은 당항포로 가서 일본 배들을 에워쌌어요. 이번에도 거북선이 먼저 뛰어들었고, 조선 수군은 일본 배 26척을 부쉈어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 여러 수군이 힘을 합치고, 피란민이 알려 준 정보까지 더해져서 이긴 싸움이에요. 이 연이은 승리로 일본 수군은 남해 바다를 마음대로 다닐 수 없게 되었어요.</div>
+    <div class="ach-play"><a class="btn play" href="#s5">🎮 직접 해 보기<span>⑤ 해전 지도 여행</span></a></div>
+    <figure id="fig-12"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/2/28/%EB%8B%B9%ED%8F%AC%EC%8A%B9%EC%A0%84%EB%8F%84_%28Battle_of_Dangpo%2C_1604%29.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" width="640" height="503" alt="산으로 둘러싸인 포구 앞바다에 많은 배가 떠 있는 모습을 그린 옛 그림" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 당포해전 당항포해전 Battle of Dangpo Danghangpo</span><a href="https://commons.wikimedia.org/w/index.php?search=%EB%8B%B9%ED%8F%AC%ED%95%B4%EC%A0%84%20%EB%8B%B9%ED%95%AD%ED%8F%AC%ED%95%B4%EC%A0%84%20Battle%20of%20Dangpo%20Danghangpo" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">후대 제작</span> 전쟁이 끝난 뒤인 1604년에 그렸다고 전하는 「당포승전도」예요. 당포 앞바다의 싸움을 그린 옛 그림으로, 위쪽 글씨는 나중에 덧붙인 것이에요.<small>출처: 작자 미상 · 퍼블릭 도메인 · <a href="https://commons.wikimedia.org/wiki/File:%EB%8B%B9%ED%8F%AC%EC%8A%B9%EC%A0%84%EB%8F%84_(Battle_of_Dangpo,_1604).jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card" id="ach-13">
+    <header><span class="ach-rank">13<small>위</small></span><div class="ach-meta"><span class="ach-tag t-people">백성 사랑</span><span class="ach-year">1598년</span></div></header>
+    <h3>고금도 통제영과 둔전</h3>
+    <p>명량해전 뒤에도 전쟁은 끝나지 않았어요. 칠천량 싸움으로 한산도 통제영은 무너졌고, 수군에게는 군사도 식량도 크게 모자랐어요. 이순신은 1598년 2월, 전라도 바다의 고금도로 진영을 옮겼어요. 그리고 백성들을 모아 둔전(군대가 직접 농사짓는 땅)에서 널리 농사를 짓게 하고, 물고기와 소금도 팔아 군량을 마련했어요. 그러자 흩어졌던 군사들이 다시 모여들고, 전쟁을 피해 떠돌던 백성들도 줄지어 돌아와 수만 집이나 되었어요. 진영의 규모는 예전 한산도 시절보다 훨씬 커졌어요. 명나라 수군 장수 진린도 고금도로 와서 조선 수군과 함께 머물렀어요. 9월, 이순신과 진린은 함께 고금도를 떠나 마지막 싸움인 노량해전으로 나아갔어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 군사와 백성이 서로 돕는 진영을 만들어, 무너졌던 수군이 짧은 시간에 다시 힘을 되찾았어요. 싸움만큼이나 군사와 백성을 먹여 살리는 일이 중요하다는 것을 보여 줘요.</div>
+    <div class="ach-play"><a class="btn play" href="#s6">🎮 직접 해 보기<span>⑥ 군량을 모아라</span></a></div>
+    <figure id="fig-13"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Chungmusa.jpg/960px-Chungmusa.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="640" height="427" alt="돌담 사이에 붉은 기둥과 태극 무늬 문이 있는 사당 입구와 양옆의 단청 건물" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 고금도 충무사 Gogeumdo Chungmusa</span><a href="https://commons.wikimedia.org/w/index.php?search=%EA%B3%A0%EA%B8%88%EB%8F%84%20%EC%B6%A9%EB%AC%B4%EC%82%AC%20Gogeumdo%20Chungmusa" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">간접 자료</span> 완도 고금도에 있는 충무사예요. 이순신을 기리는 사당으로, 고금도 통제영이 있던 곳 가까이에 있어요.<small>출처: 김은아89 · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · <a href="https://commons.wikimedia.org/wiki/File:Chungmusa.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card" id="ach-14">
+    <header><span class="ach-rank">14<small>위</small></span><div class="ach-meta"><span class="ach-tag t-people">백성 사랑</span><span class="ach-year">1593~1596년</span></div></header>
+    <h3>피란민 보살피기</h3>
+    <p>전쟁이 일어나자 많은 백성이 집과 논밭을 잃고 바닷가와 섬으로 피란을 왔어요. 먹을 것이 없어 굶주리는 사람도 많았어요. 1593년부터 명나라와 일본이 전쟁을 끝내자는 이야기를 나누면서, 한동안 큰 싸움이 줄어들었어요. 이순신은 이 시기에 군사를 훈련하고 무기를 늘리는 한편, 피란민들이 먹고살 수 있도록 일자리와 생활을 돌보았어요. 여러 가지 일을 일으켜 살림이 나아지도록 힘쓰기도 했어요. 백성들도 수군을 믿고 따랐어요. 1597년 이순신이 붙잡혀 서울로 끌려갈 때, 지나는 곳마다 백성들이 모여 &quot;사또, 우리를 두고 어디로 가십니까&quot; 하며 울었다고 해요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 전쟁 중에도 백성의 삶을 잊지 않았어요. 수군이 백성을 지키고, 백성이 수군을 도우면서 함께 전쟁을 이겨 낼 수 있었어요.</div>
+    <div class="ach-play"><a class="btn play" href="#s6">🎮 직접 해 보기<span>⑥ 군량을 모아라</span></a></div>
+    <figure id="fig-14"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 피란민 임진왜란 Refugees Imjin War</span><a href="https://commons.wikimedia.org/w/index.php?search=%ED%94%BC%EB%9E%80%EB%AF%BC%20%EC%9E%84%EC%A7%84%EC%99%9C%EB%9E%80%20Refugees%20Imjin%20War" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-15">
+    <header><span class="ach-rank">15<small>위</small></span><div class="ach-meta"><span class="ach-tag t-rec">기록</span><span class="ach-year">1592년부터</span></div></header>
+    <h3>임진장초</h3>
+    <p>장계는 장수나 관리가 임금에게 올리던 보고서예요. 이순신은 싸움이 끝날 때마다 언제, 어디서, 누가 어떻게 싸웠는지, 누가 다치고 누가 공을 세웠는지를 자세히 적어 임금에게 보냈어요. 이렇게 1592년부터 올린 장계와, 나라에 지시를 청한 글들을 베껴서 모은 책이 『임진장초』예요. 나중에 만든 『이충무공전서』에 실린 것보다 내용이 더 자세해요. 『임진장초』는 『난중일기』와 함께 1962년에 국보가 되었어요. 지금은 아산 현충사에 보관되어 있어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 해전이 어떻게 벌어졌는지 가장 자세하게 알려 주는 기록이에요. 함께 싸운 군사들의 이름과 공을 하나하나 적어 둔 덕분에, 이순신 혼자가 아니라 많은 사람이 함께 싸웠다는 것을 알 수 있어요.</div>
+    <figure id="fig-15"><img loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/5/55/%EC%9D%B4%EC%88%9C%EC%8B%A0_%EB%82%9C%EC%A4%91%EC%9D%BC%EA%B8%B0_%EB%B0%8F_%EC%84%9C%EA%B0%84%EC%B2%A9_%EC%9E%84%EC%A7%84%EC%9E%A5%EC%B4%88.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail_unscaled" width="640" height="488" alt="&quot;壬辰狀草&quot;라고 쓰인 낡은 책 표지와 붓글씨가 빼곡한 펼친 책장" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 임진장초 Imjin Jangcho</span><a href="https://commons.wikimedia.org/w/index.php?search=%EC%9E%84%EC%A7%84%EC%9E%A5%EC%B4%88%20Imjin%20Jangcho" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">이순신 때 실물</span> 『임진장초』의 표지와 펼친 속 모습이에요. 표지에 &quot;壬辰狀草(임진장초)&quot;라고 쓰여 있어요.<small>출처: 문화재청(현 국가유산청) · 퍼블릭 도메인 · <a href="https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%88%9C%EC%8B%A0_%EB%82%9C%EC%A4%91%EC%9D%BC%EA%B8%B0_%EB%B0%8F_%EC%84%9C%EA%B0%84%EC%B2%A9_%EC%9E%84%EC%A7%84%EC%9E%A5%EC%B4%88.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+  <article class="ach-card" id="ach-16">
+    <header><span class="ach-rank">16<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1592년</span></div></header>
+    <h3>안골포해전</h3>
+    <p>한산도대첩에서 와키자카의 수군이 크게 진 뒤, 다른 일본 수군 장수 구키와 가토는 배 42척을 이끌고 안골포에 머물러 있었어요. 이들은 한산도에서 진 소식을 듣고 포구 안에 숨어 있었어요. 7월 10일, 이순신은 이억기, 원균과 함께 안골포로 나아갔어요. 안골포는 바다가 얕아서 큰 판옥선이 쉽게 드나들 수 없었어요. 이순신은 일본 배들을 넓은 바다로 끌어내려 했지만, 일본군은 포구 안에서 나오지 않았어요. 그래서 장수들이 번갈아 포구 안으로 들어가 총통과 화살을 쏘고 나오기를 하루 종일 되풀이했어요. 나중에 이억기의 수군까지 힘을 보태자, 일본군은 많은 배를 잃고 땅으로 달아났어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 한산도대첩과 함께 일본 수군의 큰 힘을 꺾은 싸움이에요. 이 두 싸움의 공으로 이순신은 정2품 정헌대부라는 높은 품계를 받았어요.</div>
+    <figure id="fig-16"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 안골포해전 Battle of Angolpo</span><a href="https://commons.wikimedia.org/w/index.php?search=%EC%95%88%EA%B3%A8%ED%8F%AC%ED%95%B4%EC%A0%84%20Battle%20of%20Angolpo" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-17">
+    <header><span class="ach-rank">17<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1592년</span></div></header>
+    <h3>적진포해전</h3>
+    <p>옥포에서 처음 이긴 다음 날인 5월 8일, 이순신의 수군은 쉬고 있다가 가까운 곳에 일본 배가 머물러 있다는 소식을 들었어요. 이순신은 배들을 두 무리로 나누어 섬과 섬 사이를 샅샅이 살피며 나아갔어요. 그리고 적진포에서 일본 배를 찾아냈어요. 일본군은 배를 포구에 한 줄로 묶어 두고 땅에 올라가 물건을 빼앗고 있었어요. 조선 수군이 나타나자 일본군은 놀라서 산으로 달아났어요. 원균의 수군과 낙안군수 신호, 녹도만호 정운 등이 포구로 돌진해 일본 배 10여 척을 부쉈어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 옥포·합포에 이어 첫 출동에서 세 번 연달아 이긴 싸움이에요. 이 승리로 조선 수군은 &quot;일본 수군과 싸워 이길 수 있다&quot;는 자신감을 얻었고, 그 뒤의 싸움에도 큰 힘이 되었어요.</div>
+    <figure id="fig-17"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 적진포해전 Battle of Jeokjinpo</span><a href="https://commons.wikimedia.org/w/index.php?search=%EC%A0%81%EC%A7%84%ED%8F%AC%ED%95%B4%EC%A0%84%20Battle%20of%20Jeokjinpo" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-18">
+    <header><span class="ach-rank">18<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1594년</span></div></header>
+    <h3>제2차 당항포해전</h3>
+    <p>1594년, 전쟁을 끝내자는 이야기가 오가는 동안에도 일본 배들은 남해안 마을을 괴롭혔어요. 3월, 삼도수군통제사 이순신은 한산도에서 일본 배 31척이 당항포 쪽으로 움직인다는 것을 알아냈어요. 이순신은 먼저 세 도의 수군을 견내량과 그 근처 바다에 늘어세워, 일본 배가 달아날 길을 막았어요. 그런 다음 조방장 어영담에게 군사들을 주어 앞서 공격하게 했어요. 어영담의 배들이 당항포 근처에서 일본 배 10척을 부쉈어요. 이어서 모든 수군이 함께 공격해 포구에 남아 있던 일본 배 21척을 모두 불태웠어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 1592년에 이어 같은 곳에서 두 번째로 크게 이긴 싸움이에요. 통제사가 된 이순신이 세 도의 수군을 한꺼번에 움직여 짠 작전이 잘 들어맞았어요.</div>
+    <figure id="fig-18"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 당항포해전 1594 Second Battle of Danghangpo</span><a href="https://commons.wikimedia.org/w/index.php?search=%EB%8B%B9%ED%95%AD%ED%8F%AC%ED%95%B4%EC%A0%84%201594%20Second%20Battle%20of%20Danghangpo" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-19">
+    <header><span class="ach-rank">19<small>위</small></span><div class="ach-meta"><span class="ach-tag t-sea">해전</span><span class="ach-year">1592년</span></div></header>
+    <h3>율포해전</h3>
+    <p>1592년 6월, 이순신은 이억기, 원균과 함께 사천·당포·당항포에서 잇달아 일본 수군을 물리쳤어요. 6월 7일, 거제 영등포 앞바다에서 둘레를 살피던 조선 수군은 일본의 큰 배 5척과 중간 배 2척이 율포에서 나와 부산 쪽으로 달아나는 것을 발견했어요. 이순신은 곧바로 뒤쫓으라고 했어요. 바람이 거꾸로 불었지만 군사들은 힘껏 노를 저어 율포 앞바다까지 따라잡았어요. 다급해진 일본군은 배 안의 짐을 버리고 땅으로 달아나려 했어요. 이몽구, 김완, 정운, 어영담 같은 장수들이 힘을 합쳐 일본 배를 붙잡거나 부쉈어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 두 번째 출동의 마지막 싸움이에요. 크게 이긴 뒤에도 마음을 놓지 않고 바다를 꼼꼼히 살핀 덕분에, 달아나던 일본 배를 놓치지 않았어요.</div>
+    <figure id="fig-19"><div class="ach-ph"><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 율포해전 Battle of Yulpo</span><a href="https://commons.wikimedia.org/w/index.php?search=%EC%9C%A8%ED%8F%AC%ED%95%B4%EC%A0%84%20Battle%20of%20Yulpo" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div></figure>
+  </article>
+  <article class="ach-card" id="ach-20">
+    <header><span class="ach-rank">20<small>위</small></span><div class="ach-meta"><span class="ach-tag t-def">국방</span><span class="ach-year">1587년</span></div></header>
+    <h3>녹둔도 전투</h3>
+    <p>녹둔도는 두만강에 있는 섬으로, 조선이 둔전을 만들어 군대가 먹을 곡식을 기르던 곳이에요. 1587년, 조산보만호였던 이순신은 녹둔도의 둔전도 함께 맡았어요. 이순신은 군사가 너무 적다며 군사를 더 보내 달라고 했지만, 받아들여지지 않았어요. 그해 9월 24일, 곡식을 거두던 날에 여진족이 쳐들어와 사람들을 잡아가고 가축을 빼앗았어요. 이순신과 조선군은 미리 만들어 둔 울타리와 구덩이를 이용해 활을 쏘며 여진족의 공격을 막아 냈어요. 하지만 군사가 모자라 많은 백성이 붙잡혀 가는 것은 막지 못했어요. 이 일로 이순신은 벌을 받아 처음으로 백의종군을 했어요. 이듬해 여진족을 치는 싸움에서 공을 세워 벌에서 풀려났어요. 한편, 조선이 녹둔도에서 다시 농사를 시작하면서 그 근처에 살던 여진 사람들을 몰아냈기 때문에, 여진 쪽에서는 이 싸움을 자기들의 땅과 삶을 되찾으려던 일로 보았을 수도 있어요.</p>
+    <div class="ach-why"><b>왜 중요할까?</b> 임진왜란 전에 북쪽 국경을 지키며 쌓은 경험이에요. 억울하게 벌을 받고도 포기하지 않고 다시 일어선 모습을 보여 줘요.</div>
+    <figure id="fig-20"><img loading="lazy" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Daedongyeojido_%28Gyujanggak%29_02-01.jpg/960px-Daedongyeojido_%28Gyujanggak%29_02-01.jpg?utm_source=commons.wikimedia.org&amp;utm_campaign=imageinfo&amp;utm_content=thumbnail" width="640" height="483" alt="강과 산줄기가 붓으로 그려진 옛 지도. 오른쪽 아래 강 하구에 작은 섬이 그려져 있음" onerror="imgFail(this)"><div class="ach-ph" hidden><strong>사진을 준비하지 못했어요</strong><span>검색 키워드: 녹둔도 Nokdundo</span><a href="https://commons.wikimedia.org/w/index.php?search=%EB%85%B9%EB%91%94%EB%8F%84%20Nokdundo" target="_blank" rel="noopener">위키미디어 커먼즈에서 찾아보기</a></div><figcaption><span class="ach-kind">후대 제작</span> 1861년 김정호가 만든 「대동여지도」의 한 장이에요. 오른쪽 아래 두만강 끝에 동그랗게 그려진 섬이 녹둔도(鹿屯島)예요.<small>출처: 김정호 · 퍼블릭 도메인 · <a href="https://commons.wikimedia.org/wiki/File:Daedongyeojido_(Gyujanggak)_02-01.jpg" target="_blank" rel="noopener">위키미디어 커먼즈 원본</a></small></figcaption></figure>
+  </article>
+
+  </div>
+  <p class="note">사진 옆 네모 딱지는 사진의 종류예요. <b>이순신 때 실물</b>은 그때 만든 물건, <b>후대 제작</b>은 나중에 만든 그림이나 비석, <b>현대 복원</b>은 요즘 다시 만든 것, <b>간접 자료</b>는 그 일이 있었던 곳의 오늘날 모습이에요.</p>
+</section>
+
+<!-- ───────── 직접 해 보기 ───────── -->
+<section class="group" id="lab">
+  <div class="group-head">
+    <span>셋째 묶음</span>
+    <h2>직접 해 보기</h2>
+    <p>그림 속 배를 움직이고, 버튼을 눌러 보며 이순신과 조선 수군이 어떻게 싸웠는지 알아보아요. 여기 나오는 그림은 모두 원리를 알기 쉽게 줄인 모형이에요.</p>
+  </div>
+
+  <!-- ① 학익진 -->
+  <div class="sec wide" id="s1">
+    <h2><span class="num">①</span>학익진을 펼쳐라</h2>
+    <p class="back"><a href="#ach-1">📖 업적 카드 보기 · 한산도대첩</a></p>
+    <p>학익진은 학이 두 날개를 활짝 편 모양으로 배를 늘어세우는 방법이에요. ▶를 누르면 한산도대첩 때처럼 조선 배 몇 척이 일본 배들을 넓은 바다로 끌어내고, 기다리던 배들이 날개처럼 펼쳐져 둘러싸요.</p>
+    <div class="row">
+      <button class="btn" type="button" id="hak-play">▶ 재생</button>
+      <button class="btn sub" type="button" id="hak-reset">처음으로</button>
+      <div class="pill" role="group" aria-label="싸우는 곳 비교">
+        <button type="button" id="hak-narrow" aria-pressed="false">좁은 곳</button>
+        <button type="button" id="hak-wide" aria-pressed="false">넓은 곳</button>
+      </div>
+    </div>
+    <div class="stage">
+      <svg id="hak-svg" viewBox="0 0 800 420" role="img" aria-labelledby="hak-t hak-d">
+        <title id="hak-t">견내량과 한산도 앞바다 그림</title>
+        <desc id="hak-d">왼쪽의 좁은 바닷길이 견내량이고, 오른쪽 넓은 바다가 한산도 앞바다예요. 파란 배는 조선 배, 빨간 깃발 배는 일본 배예요.</desc>
+        <defs>
+          <symbol id="sh-jo" viewBox="-22 -16 44 32" overflow="visible">
+            <path d="M-20 4H20L15 13H-14Z" fill="#3a2414"/>
+            <rect x="-14" y="-7" width="28" height="11" fill="#2c63b8" stroke="#f8f3e6" stroke-width="1.5"/>
+            <path d="M-14-7h28" stroke="#c0392b" stroke-width="2.5"/>
+            <path d="M2-7V-16" stroke="#f8f3e6" stroke-width="1.5"/>
+            <path d="M2-16h9l-3 3 3 3H2Z" fill="#f2c14e"/>
+          </symbol>
+          <symbol id="sh-jp" viewBox="-20 -16 40 32" overflow="visible">
+            <path d="M-17 5H18L11 12H-13Z" fill="#2a2a2a"/>
+            <rect x="-5" y="-12" width="12" height="15" fill="#e9e4d8" stroke="#555" stroke-width="1"/>
+            <path d="M1-12V-16" stroke="#555" stroke-width="1.5"/>
+            <path d="M1-16h-8l2 3-2 3h8Z" fill="#d6453a"/>
+          </symbol>
+        </defs>
+        <rect width="800" height="420" fill="#0f4a6e"/>
+        <g fill="none" stroke="#5cc3c8" stroke-opacity=".25" stroke-width="2">
+          <path d="M330 60c20-8 40-8 60 0s40 8 60 0M560 120c20-8 40-8 60 0s40 8 60 0M380 330c20-8 40-8 60 0s40 8 60 0M600 250c20-8 40-8 60 0s40 8 60 0"/>
+        </g>
+        <path d="M0 0H330C320 40 300 70 300 110C300 135 290 150 260 152H0Z" fill="#3e6b3a"/>
+        <path d="M0 238H250C285 240 300 260 305 300C310 350 290 390 300 420H0Z" fill="#3e6b3a"/>
+        <path d="M0 0H330C320 40 300 70 300 110C300 135 290 150 260 152H0Z M0 238H250C285 240 300 260 305 300C310 350 290 390 300 420H0Z" fill="none" stroke="#c9b27a" stroke-width="3"/>
+        <path d="M600 420C610 380 650 352 700 350C750 348 790 370 800 380V420Z" fill="#3e6b3a" stroke="#c9b27a" stroke-width="3"/>
+        <g fill="#24323a" stroke="#8aa0a8" stroke-width="1.2">
+          <ellipse cx="120" cy="160" rx="9" ry="5"/><ellipse cx="200" cy="230" rx="10" ry="5"/><ellipse cx="240" cy="165" rx="7" ry="4"/><ellipse cx="60" cy="228" rx="8" ry="4"/>
+        </g>
+        <g font-size="27" fill="#f8f3e6">
+          <text x="10" y="203">견내량</text>
+          <text x="20" y="40" font-size="22" fill="#dfe8d6">육지</text>
+          <text x="20" y="400" font-size="22" fill="#dfe8d6">거제도</text>
+          <text x="676" y="404">한산도</text>
+          <text x="630" y="40">넓은 바다</text>
+        </g>
+        <g font-size="19" fill="#cdd6e6"><text x="150" y="266">바위가 많아요</text></g>
+        <g id="hak-fire"></g>
+        <g id="hak-ships"></g>
+      </svg>
+      <ol class="steps" id="hak-steps">
+        <li>준비</li><li>① 다가가기</li><li>② 끌어내기</li><li>③ 날개 펼치기</li><li>④ 에워싸기</li>
+      </ol>
+      <p class="msg" id="hak-msg" aria-live="polite">준비: 일본 배들이 좁은 견내량에 모여 있어요.</p>
+      <div class="legend"><span><i style="background:#2c63b8"></i>조선 판옥선</span><span><i style="background:#d6453a"></i>일본 배</span><span><i style="background:#ffb347"></i>총통 쏘기</span></div>
+    </div>
+    <div class="key">
+      <p><b>왜 넓은 바다로 끌어냈을까?</b> 좁은 바닷길에서는 배들이 한 줄로 늘어설 수밖에 없어서 맨 앞의 몇 척만 싸울 수 있어요. 바위에 부딪힐 위험도 커요. 넓은 바다에서는 많은 배가 둥글게 둘러서서 한꺼번에 총통을 쏠 수 있어요. "좁은 곳 / 넓은 곳" 버튼으로 비교해 보세요.</p>
+    </div>
+    <p class="note">이 그림은 원리를 알기 쉽게 줄인 모형이에요. 실제로는 조선 배 55척, 일본 배 73척이 싸웠고, 땅 모양도 단순하게 그렸어요.</p>
+  </div>
+
+  <!-- ② 울돌목 -->
+  <div class="sec wide" id="s2">
+    <h2><span class="num">②</span>울돌목의 물살</h2>
+    <p class="back"><a href="#ach-2">📖 업적 카드 보기 · 명량해전</a></p>
+    <p>울돌목은 진도와 육지 사이의 아주 좁은 바닷길이에요. 바닷물은 하루에도 여러 번 들어왔다 나갔다 하면서 흐르는 방향이 바뀌어요. 슬라이더를 움직여 시간이 흐르면 물살이 어떻게 바뀌는지 살펴보세요.</p>
+    <div class="slider">
+      <label for="ul-time">⏱ 시간</label>
+      <input type="range" id="ul-time" min="0" max="12" step="0.5" value="0" aria-describedby="ul-msg">
+      <output id="ul-out" for="ul-time">물이 멈춘 때</output>
+    </div>
+    <div class="stage">
+      <svg id="ul-svg" viewBox="0 0 800 360" role="img" aria-labelledby="ul-t ul-d">
+        <title id="ul-t">울돌목 물살 모형</title>
+        <desc id="ul-d">가운데 좁은 바닷길이 울돌목이에요. 왼쪽에 조선 배 13척이 한 줄로 서 있고, 오른쪽에서 많은 일본 배가 몰려와요. 화살표는 물이 흐르는 방향과 세기를 보여 줘요.</desc>
+        <rect width="800" height="360" fill="#0f4a6e"/>
+        <path d="M0 0H800V70C700 78 600 96 520 118C470 130 430 136 400 136C370 136 330 130 280 118C200 96 100 78 0 70Z" fill="#3e6b3a" stroke="#c9b27a" stroke-width="3"/>
+        <path d="M0 360H800V290C700 282 600 264 520 242C470 230 430 224 400 224C370 224 330 230 280 242C200 264 100 282 0 290Z" fill="#3e6b3a" stroke="#c9b27a" stroke-width="3"/>
+        <g font-size="22" fill="#f8f3e6">
+          <text x="18" y="40">해남 (육지)</text>
+          <text x="18" y="340">진도</text>
+          <text x="345" y="116" font-size="20" fill="#ffe7a6">울돌목</text>
+          <text x="14" y="104" font-size="17" fill="#cdd6e6">← 서해 쪽</text>
+          <text x="700" y="104" font-size="17" fill="#cdd6e6">남해 쪽 →</text>
+        </g>
+        <g id="ul-flow"></g>
+        <g id="ul-jo"></g>
+        <g id="ul-jp"></g>
+      </svg>
+      <p class="msg" id="ul-msg" aria-live="polite"></p>
+      <div class="legend"><span><i style="background:#2c63b8"></i>조선 배</span><span><i style="background:#d6453a"></i>일본 배</span><span><i style="background:#9be7e4"></i>물살 (길수록 빨라요)</span></div>
+    </div>
+    <div class="key">
+      <p><b>좁은 물길에서는 어떤 일이 생길까?</b> 울돌목은 폭이 아주 좁아서, 일본 배 133척이 한꺼번에 들어와 싸울 수 없었어요. 좁은 곳을 지나려면 몇 척씩 줄을 지어 들어와야 했어요. 싸움이 시작될 무렵에는 물이 거의 멈춰 있었는데, 곧 물살의 방향이 바뀌면서 배가 많은 일본 수군이 줄을 맞추기 더 어려워졌어요.</p>
+    </div>
+    <p class="note">물살의 세기와 바뀌는 시간은 이해를 돕기 위해 단순하게 정한 것이에요. 실제 울돌목의 물때와는 달라요.</p>
+  </div>
+
+  <!-- ③ 거북선 -->
+  <div class="sec wide" id="s3">
+    <h2><span class="num">③</span>거북선을 만들어 봐요</h2>
+    <p class="back"><a href="#ach-3">📖 업적 카드 보기 · 거북선</a></p>
+    <p>거북선은 판옥선 위에 여러 가지를 덧붙여 만든 배예요. "다음 부분 붙이기"를 눌러 하나씩 붙여 보고, 왜 그 부분이 필요했는지 알아보세요.</p>
+    <div class="row">
+      <button class="btn" type="button" id="gb-next">다음 부분 붙이기 ▶</button>
+      <button class="btn sub" type="button" id="gb-reset">처음부터</button>
+    </div>
+    <div class="stage">
+      <svg id="gb-svg" viewBox="0 0 800 330" role="img" aria-labelledby="gb-t">
+        <title id="gb-t">판옥선에 지붕, 쇠못, 용머리, 꼬리와 총구멍을 하나씩 붙여 거북선을 만드는 그림</title>
+        <rect width="800" height="330" fill="#123a5c"/>
+        <rect y="250" width="800" height="80" fill="#0b2c4a"/>
+        <g fill="none" stroke="#7fd6d3" stroke-opacity=".4" stroke-width="3"><path d="M20 275c25-8 50-8 75 0s50 8 75 0M600 290c25-8 50-8 75 0s50 8 75 0M300 305c25-8 50-8 75 0s50 8 75 0"/></g>
+        <!-- 판옥선 -->
+        <g id="gb-base">
+          <g stroke="#2f1c0e" stroke-width="6" stroke-linecap="round"><path d="M250 250 228 296M320 252 298 298M390 253 368 299M460 253 438 299M530 252 508 298M600 250 578 296"/></g>
+          <path d="M150 196H660L630 252Q400 272 180 252Z" fill="#5c3a20" stroke="#2b1a0c" stroke-width="3"/>
+          <rect x="170" y="176" width="470" height="22" fill="#1f6b52" stroke="#2b1a0c" stroke-width="2"/>
+          <path d="M170 176h470v4H170Z" fill="#c0392b"/>
+          <g id="gb-deck">
+            <rect x="200" y="150" width="410" height="26" fill="#8a5a32" stroke="#2b1a0c" stroke-width="2"/>
+            <g stroke="#2b1a0c" stroke-width="2"><path d="M220 150v26M260 150v26M300 150v26M340 150v26M380 150v26M420 150v26M460 150v26M500 150v26M540 150v26M580 150v26"/></g>
+            <rect x="370" y="108" width="80" height="42" fill="#a06a3a" stroke="#2b1a0c" stroke-width="2"/>
+            <path d="M360 108h100l-14-16h-72Z" fill="#4e301a" stroke="#2b1a0c" stroke-width="2"/>
+            <path d="M410 92V52" stroke="#2b1a0c" stroke-width="3"/><path d="M412 54h28l-7 8 7 8h-28Z" fill="#c0392b"/>
+          </g>
+        </g>
+        <!-- 지붕 -->
+        <g id="gb-roof" class="part off">
+          <path d="M190 178C205 112 300 80 405 80S605 112 620 178Z" fill="#7a4b28" stroke="#2b1a0c" stroke-width="4"/>
+          <g fill="none" stroke="#2b1a0c" stroke-width="2" opacity=".7"><path d="M215 150C260 112 330 98 405 98S550 112 595 150M240 128C290 104 345 94 405 94S520 104 570 128"/></g>
+          <path d="M405 80V178M232 138C290 120 350 114 405 114S520 120 578 138" fill="none" stroke="#e8c26a" stroke-width="4" stroke-dasharray="3 7"/>
+        </g>
+        <!-- 쇠못 -->
+        <g id="gb-spike" class="part off" fill="#dcd8cc" stroke="#55524a" stroke-width="1">
+          <path d="M215 160l5-13 5 13ZM240 140l5-13 5 13ZM268 124l5-13 5 13ZM298 112l5-13 5 13ZM330 102l5-13 5 13ZM362 96l5-13 5 13ZM430 96l5-13 5 13ZM462 102l5-13 5 13ZM494 112l5-13 5 13ZM524 124l5-13 5 13ZM552 140l5-13 5 13ZM578 160l5-13 5 13Z"/>
+          <path d="M255 158l4-11 4 11ZM292 140l4-11 4 11ZM330 128l4-11 4 11ZM470 128l4-11 4 11ZM508 140l4-11 4 11ZM545 158l4-11 4 11Z"/>
+        </g>
+        <!-- 용머리 -->
+        <g id="gb-head" class="part off">
+          <path d="M190 182C176 160 160 146 132 142L104 146C98 152 100 160 108 162L140 166C150 172 166 178 190 196Z" fill="#c4553b" stroke="#2b1a0c" stroke-width="3"/>
+          <path d="M108 162L140 166C150 172 166 178 190 196L170 198C150 190 130 184 112 182Z" fill="#3a0e08" stroke="#2b1a0c" stroke-width="2"/>
+          <circle cx="150" cy="152" r="5" fill="#f8f3e6" stroke="#2b1a0c" stroke-width="2"/>
+          <path d="M156 142C162 128 176 120 192 122M146 140C150 124 160 114 176 112" fill="none" stroke="#f2c14e" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#e8e4da" opacity=".7"><circle cx="92" cy="172" r="9"/><circle cx="70" cy="168" r="12"/><circle cx="48" cy="175" r="9"/></g>
+        </g>
+        <!-- 꼬리와 총구멍 -->
+        <g id="gb-tail" class="part off">
+          <path d="M620 176q40-4 52-34q10 24-12 44Z" fill="#7a4b28" stroke="#2b1a0c" stroke-width="3"/>
+          <rect x="628" y="180" width="12" height="11" rx="2" fill="#120a04"/>
+          <g fill="#120a04"><rect x="226" y="180" width="12" height="12" rx="2"/><rect x="290" y="180" width="12" height="12" rx="2"/><rect x="354" y="180" width="12" height="12" rx="2"/><rect x="438" y="180" width="12" height="12" rx="2"/><rect x="502" y="180" width="12" height="12" rx="2"/><rect x="566" y="180" width="12" height="12" rx="2"/></g>
+          <g stroke="#ffb347" stroke-width="3" stroke-dasharray="5 6" class="fire"><path d="M232 186v40M296 186v40M360 186v40M444 186v40M508 186v40M572 186v40M642 186h50"/></g>
+        </g>
+      </svg>
+      <ol class="steps" id="gb-steps">
+        <li>판옥선</li><li>① 지붕</li><li>② 쇠못</li><li>③ 용머리</li><li>④ 꼬리와 총구멍</li>
+      </ol>
+      <p class="msg" id="gb-msg" aria-live="polite"></p>
+    </div>
+    <p class="note">설명은 『선조수정실록』 1592년 5월 1일 기사에 적힌 거북선의 모습을 바탕으로 했어요(한국민족문화대백과사전 「거북선」에 실린 번역). 그림은 단순하게 그린 상상도예요. 이순신 때 거북선의 정확한 크기와 모양은 전하지 않아요.</p>
+  </div>
+
+  <!-- ④ 판옥선과 일본 배 -->
+  <div class="sec wide" id="s4">
+    <h2><span class="num">④</span>판옥선과 일본 배</h2>
+    <p class="back"><a href="#ach-3">📖 업적 카드 보기 · 거북선</a></p>
+    <p>조선 수군과 일본 수군은 싸우는 방법이 달랐어요. 카드를 눌러 뒤집으며 두 나라 배와 싸움 방법을 비교해 보세요.</p>
+    <div class="flips" id="flips">
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="ico" aria-hidden="true">🚢</span><b>배의 생김새</b><small>판옥선은 몇 층일까?</small></span><span class="flip-b"><b>배의 생김새</b><p class="jo">판옥선은 2층으로 된 배예요. 아래층에서는 노 젓는 사람(격군)들이 적에게 보이지 않게 노를 젓고, 위층의 넓고 높은 갑판에서는 군사들이 싸웠어요.</p></span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="ico" aria-hidden="true">📏</span><b>배의 크기</b><small>판옥선은 얼마나 클까?</small></span><span class="flip-b"><b>배의 크기</b><p class="jo">1555년 처음 시험한 판옥선은 길이 약 32m, 높이 약 5.6m였다고 해요. 버스 세 대를 이어 놓은 것보다 길어요. 높은 갑판 덕분에 적이 기어오르기 어려웠어요.</p></span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="ico" aria-hidden="true">⚔️</span><b>싸우는 방법</b><small>어떻게 싸웠을까?</small></span><span class="flip-b"><b>싸우는 방법</b><p class="jp">일본 수군: 상대 배에 바짝 다가가 뛰어올라 칼로 싸우는 것을 잘했어요.</p><p class="jo">조선 수군: 가까이 붙지 않고 총통과 불화살을 쏘아 적의 배를 부수거나 불태웠어요.</p></span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="ico" aria-hidden="true">💥</span><b>무기</b><small>무엇을 쏘았을까?</small></span><span class="flip-b"><b>무기</b><p class="jo">조선 수군: 배에 지자총통, 현자총통 같은 큰 총통을 싣고 쏘았어요.</p><p class="jp">일본군: 조총(손에 들고 쏘는 총)을 잘 썼어요. 조총은 1543년 일본에 처음 들어왔어요.</p></span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="ico" aria-hidden="true">🐢</span><b>거북선의 비밀</b><small>판옥선과 무엇이 다를까?</small></span><span class="flip-b"><b>거북선의 비밀</b><p class="jo">거북선은 판옥선 위에 덮개를 씌우고 칼과 송곳을 꽂은 배예요. 적이 뛰어올라 싸우는 방법을 아예 쓸 수 없게 만들었어요.</p></span></span></button>
+      <button class="flip" type="button" aria-pressed="false"><span class="flip-in"><span class="flip-f"><span class="ico" aria-hidden="true">🛶</span><b>수군의 배 식구</b><small>판옥선 말고 어떤 배가 있었을까?</small></span><span class="flip-b"><b>수군의 배 식구</b><p class="jo">임진왜란 때 조선 수군의 싸움배는 몇 척의 거북선을 빼면 거의 판옥선이었어요. 그 밖에 적을 살피는 작은 배와 협선, 고기잡이배(포작선)도 함께 다녔어요.</p></span></span></button>
+    </div>
+    <p class="note">근거가 확인된 내용만 담았어요. 일본 배의 크기와 생김새는 배마다 달라서 따로 적지 않았어요.</p>
+  </div>
+
+  <!-- ⑤ 해전 지도 -->
+  <div class="sec wide" id="s5">
+    <h2><span class="num">⑤</span>해전 지도 여행</h2>
+    <p class="back"><a href="#ach-5">📖 업적 카드 보기 · 옥포해전</a></p>
+    <p>남해안 지도에서 동그라미를 누르면 그곳에서 벌어진 해전의 날짜와 이야기가 나와요. 연도 버튼으로 그해의 해전만 골라 볼 수도 있어요.</p>
+    <div class="row">
+      <div class="pill" role="group" aria-label="연도별로 보기">
+        <button type="button" data-year="all" aria-pressed="true">전체</button>
+        <button type="button" data-year="1592" aria-pressed="false">1592년</button>
+        <button type="button" data-year="1597" aria-pressed="false">1597년</button>
+        <button type="button" data-year="1598" aria-pressed="false">1598년</button>
+      </div>
+    </div>
+    <div class="stage">
+      <p class="swipe">← 지도를 옆으로 밀어 보세요 →</p>
+      <div class="map-wrap"><svg id="map-svg" viewBox="0 0 930 450" role="group" aria-labelledby="map-t">
+        <title id="map-t">남해안 해전 지도</title>
+        <rect width="930" height="450" fill="#0f4a6e"/>
+        <!-- 육지 -->
+        <path fill="#3e6b3a" stroke="#c9b27a" stroke-width="2.5" stroke-linejoin="round" d="M0 0H930V60L900 70 875 92 850 96 820 104 800 112 780 96 760 90 742 110 712 120 690 140 676 168 668 200 652 236 640 214 630 176 610 150 590 138 572 118 556 124 540 140 520 150 500 160 486 176 470 196 478 232 466 252 452 226 436 206 414 196 396 196 380 214 370 250 356 296 338 302 326 270 312 236 290 230 270 246 252 262 232 256 210 270 186 290 160 300 132 318 108 316 86 302 70 296 52 286 30 284 0 286Z"/>
+        <!-- 섬 -->
+        <g fill="#3e6b3a" stroke="#c9b27a" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M30 312 62 306 92 322 104 356 92 396 60 418 30 404 18 366Z"/>
+          <path d="M500 182 528 172 552 184 560 216 548 252 520 266 496 250 488 216Z"/>
+          <path d="M712 138 744 130 772 150 778 186 766 222 748 252 724 258 708 236 704 200 708 166Z"/>
+          <path d="M676 220 694 216 702 230 692 242 676 238Z"/>
+          <path d="M176 368 204 362 216 378 204 396 180 396Z"/>
+          <path d="M400 330 430 322 446 342 430 362 404 356Z"/>
+        </g>
+        <g font-size="17" fill="#dfe8d6">
+          <text x="18" y="440">진도</text><text x="498" y="292">남해도</text><text x="782" y="250">거제도</text><text x="150" y="420">고금도</text>
+          <text x="200" y="60" font-size="22" fill="#f8f3e6">전라도</text><text x="660" y="60" font-size="22" fill="#f8f3e6">경상도</text>
+          <text x="356" y="262" fill="#ffe7a6">여수(좌수영)</text>
+        </g>
+        <path d="M466 254l7 7 7-7-7-7Z" fill="#ffe7a6" stroke="#04122a" stroke-width="1.5"/>
+        <g id="map-spots"></g>
+        <text x="920" y="444" text-anchor="end" font-size="13" fill="#cdd6e6">단순하게 그린 지도예요</text>
+      </svg></div>
+      <div class="map-info" id="map-info" aria-live="polite"><b>동그라미를 눌러 보세요</b><p>노란 마름모는 이순신의 본영이 있던 여수 좌수영이에요.</p></div>
+    </div>
+  </div>
+
+  <!-- ⑥ 군량 -->
+  <div class="sec wide" id="s6">
+    <h2><span class="num">⑥</span>군량을 모아라</h2>
+    <p class="back"><a href="#ach-13">📖 업적 카드 보기 · 고금도 통제영과 둔전</a></p>
+    <p>군사들은 날마다 밥을 먹어야 싸울 수 있어요. 명량해전 뒤 이순신은 고금도에서 백성과 함께 군량을 모았어요. 아래 방법을 골라 곡식 창고를 가득 채워 보세요. 하루가 지날 때마다 군사들이 곡식을 먹으니 잘 생각해서 골라야 해요!</p>
+    <div class="grain">
+      <div class="store" role="img" aria-label="곡식 창고" id="store"><div class="store-fill" id="store-fill"></div><div class="store-num" id="store-num">0</div></div>
+      <div>
+        <div class="grain-stats"><span>지난 날: <b id="g-day">0</b>일</span><span>돌아온 백성: <b id="g-people">조금</b></span><span>목표: 창고 <b>100자루</b></span></div>
+        <div class="row">
+          <button class="btn" type="button" data-act="farm">🌾 둔전에서 농사짓기</button>
+          <button class="btn" type="button" data-act="sea">🐟 물고기와 소금 팔기</button>
+          <button class="btn" type="button" data-act="people">🏠 피란민 맞아들이기</button>
+          <button class="btn sub" type="button" id="g-reset">처음부터</button>
+        </div>
+        <p class="msg" id="g-msg" aria-live="polite">어떤 방법으로 곡식을 모을까요?</p>
+        <ul class="grain-log" id="g-log"></ul>
+      </div>
+    </div>
+    <div class="key"><p><b>왜 밥이 그렇게 중요했을까?</b> 배가 고픈 군사는 노를 젓고 총통을 쏠 힘이 없어요. 칠천량 싸움 뒤 수군에게는 곡식이 크게 모자랐어요. 이순신은 둔전 농사와 물고기·소금 팔기로 군량을 마련했고, 돌아온 백성들이 함께 일하면서 진영이 다시 커졌어요.</p></div>
+    <p class="note">"자루"와 숫자는 실험을 위해 정한 것이에요. 실제 곡식의 양과는 달라요.</p>
+  </div>
+
+  <!-- ⑦ 난중일기 -->
+  <div class="sec wide" id="s7">
+    <h2><span class="num">⑦</span>나도 난중일기</h2>
+    <p class="back"><a href="#ach-4">📖 업적 카드 보기 · 난중일기</a></p>
+    <p>이순신은 전쟁 중에도 날마다 일기를 썼어요. 일기에는 싸움 이야기뿐 아니라 그날 한 일, 걱정되는 일, 가족과 부하 이야기가 담겨 있어요. 바다에서 싸우던 장수에게는 바람과 날씨도 아주 중요했어요. 배를 띄울 수 있는지가 날씨에 달려 있었기 때문이에요. 나도 오늘의 일기를 써 볼까요?</p>
+    <form class="diary-form" id="diary-form">
+      <label>날짜<input type="text" id="d-date" maxlength="30" placeholder="예: 11월 15일"></label>
+      <label>날씨<select id="d-weather"><option>맑음</option><option>흐림</option><option>비</option><option>바람이 셈</option><option>눈</option></select></label>
+      <label class="full">오늘 한 일<textarea id="d-did" maxlength="400" placeholder="오늘 어떤 일을 했나요?"></textarea></label>
+      <label class="full">오늘의 마음<textarea id="d-feel" maxlength="400" placeholder="기뻤던 일, 걱정되는 일을 적어 보세요."></textarea></label>
+      <div class="full row" style="margin:0"><button class="btn" type="submit">📜 일기장에 옮겨 쓰기</button><button class="btn sub" type="reset">지우기</button></div>
+    </form>
+    <div class="diary-page" id="diary-page" hidden aria-live="polite"></div>
+    <p class="note">쓴 내용은 어디에도 저장되지 않고 이 화면에만 보여요. 페이지를 닫으면 사라져요.</p>
+  </div>
+
+  <!-- ⑧ 퀴즈 -->
+  <div class="sec wide" id="s8">
+    <h2><span class="num">⑧</span>꼬마 역사학자 퀴즈</h2>
+    <p>지금까지 배운 내용으로 6문제를 풀어 보세요. 답을 고르면 바로 해설이 나와요.</p>
+    <ol class="quiz" id="quiz"></ol>
+    <p class="score" id="q-score" aria-live="polite"></p>
+    <div class="row"><button class="btn sub" type="button" id="q-reset">다시 풀기</button></div>
+  </div>
+</section>
+
+<!-- ───────── 마무리 ───────── -->
+<section class="group" id="end">
+  <div class="group-head">
+    <span>넷째 묶음</span>
+    <h2>마무리</h2>
+  </div>
+  <div class="sec">
+    <h2>정리해 볼까요?</h2>
+    <ul class="sum">
+      <li>이순신은 전쟁이 일어나기 전부터 배와 무기, 군량을 미리 준비했어요.</li>
+      <li>한산도대첩에서는 넓은 바다로 적을 끌어내 학익진으로 이겼고, 명량해전에서는 좁고 물살이 센 울돌목을 이용해 13척으로 133척을 막았어요.</li>
+      <li>거북선은 이순신이 처음 발명한 배는 아니지만, 전쟁에 대비해 새로 만들어 큰 힘을 보탰어요.</li>
+      <li>이억기, 원균, 정운, 진린 같은 장수들과 수많은 군사, 정보를 알려 주고 함께 일한 백성이 있었기에 바다를 지킬 수 있었어요.</li>
+      <li>벌을 받고 감옥에 갇히는 어려움도 겪었지만 포기하지 않았어요. 『난중일기』와 『임진장초』는 지금도 그때의 이야기를 전해 줘요.</li>
+    </ul>
+    <h3>생각해 볼 질문</h3>
+    <ol class="think">
+      <li>이순신이 전쟁 전에 미리 준비하지 않았다면 어떤 일이 생겼을까요? 내가 미리 준비해서 도움이 되었던 경험도 떠올려 보세요.</li>
+      <li>명량해전에서 배가 13척뿐일 때 이순신은 어떤 마음이었을까요? 『난중일기』의 한 장면을 상상해서 써 보세요.</li>
+      <li>바다를 지킨 것은 이순신 혼자만의 힘이었을까요? 함께한 사람들 가운데 한 명을 골라 고마운 점을 이야기해 보세요.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────── 참고 자료 ───────── -->
+<section class="group" id="refs">
+  <div class="sec">
+    <h2>참고 자료</h2>
+    <ul class="refs">
+      <li>한국민족문화대백과사전 (한국학중앙연구원)
+        <br>「<a href="https://encykorea.aks.ac.kr/Article/E0044900" target="_blank" rel="noopener">이순신</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0061676" target="_blank" rel="noopener">한산도대첩</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0018250" target="_blank" rel="noopener">명량대첩</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0001833" target="_blank" rel="noopener">거북선</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0011715" target="_blank" rel="noopener">난중일기</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0046282" target="_blank" rel="noopener">이순신 난중일기 및 서간첩 임진장초</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0038825" target="_blank" rel="noopener">옥포해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0012716" target="_blank" rel="noopener">노량해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0024286" target="_blank" rel="noopener">부산포해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0058551" target="_blank" rel="noopener">칠천량해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0031240" target="_blank" rel="noopener">삼도수군통제사</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0026034" target="_blank" rel="noopener">사천해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0013958" target="_blank" rel="noopener">당항포해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0034518" target="_blank" rel="noopener">안골포해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0049194" target="_blank" rel="noopener">적진포해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0042766" target="_blank" rel="noopener">율포해전</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0012969" target="_blank" rel="noopener">녹둔도 사건</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0040619" target="_blank" rel="noopener">원균</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0059680" target="_blank" rel="noopener">판옥선</a>」 「<a href="https://encykorea.aks.ac.kr/Article/E0052706" target="_blank" rel="noopener">조총</a>」</li>
+      <li>조선왕조실록: 『선조수정실록』 1592년 5월 1일 기사(거북선의 생김새), 『태종실록』 1413년 기사(거북선 기록). 두 기사 모두 한국민족문화대백과사전 「거북선」에 실린 번역으로 확인했어요.</li>
+      <li>유네스코 세계기록유산 목록 (난중일기, 2013년 등재)</li>
+      <li>위키미디어 커먼즈 (사진. 사진마다 저작자와 라이선스를 캡션에 적었어요)</li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<button class="btn return-btn" type="button" id="return-btn" hidden></button>
+
+<footer class="site-foot">바다를 지킨 장군, 이순신 · 초등 역사 학습 자료</footer>
+
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var NS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){
+  var n=document.createElementNS(NS,tag);
+  for(var k in attrs)n.setAttribute(k,attrs[k]);
+  if(parent)parent.appendChild(n);
+  return n;
+}
+function useShip(kind,parent){
+  var u=el('use',{href:'#sh-'+kind,x:-22,y:-16,width:44,height:32},parent);
+  u.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href','#sh-'+kind);
+  return u;
+}
+var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* 메뉴: 보고 있는 묶음을 표시해요 */
+var links=[].slice.call(document.querySelectorAll('.subnav a'));
+var marks=links.map(function(a){return {a:a,el:document.querySelector(a.getAttribute('href'))}});
+function navUpdate(){
+  var line=(document.querySelector('.nav').offsetHeight||0)+40,cur=null;
+  marks.forEach(function(m){if(m.el.getBoundingClientRect().top<=line)cur=m});
+  if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-2)cur=marks[marks.length-1];
+  links.forEach(function(a){
+    var on=!!cur&&a===cur.a;
+    a.classList.toggle('on',on);
+    if(on){a.setAttribute('aria-current','true');}else a.removeAttribute('aria-current');
+  });
+  var on=document.querySelector('.subnav a.on');
+  if(on){var ul=on.parentNode.parentNode,l=on.offsetLeft-ul.clientWidth/2+on.offsetWidth/2;if(Math.abs(ul.scrollLeft-l)>4)ul.scrollLeft=l;}
+}
+var navTick=false;
+window.addEventListener('scroll',function(){if(navTick)return;navTick=true;requestAnimationFrame(function(){navTick=false;navUpdate()})},{passive:true});
+window.addEventListener('resize',navUpdate);
+navUpdate();
+
+/* 돌아가기: 페이지 안에서 이동하면 보던 자리를 기억해요 */
+var trail=[],returnBtn=$('return-btn'),settleId=0;
+function placeName(e){
+  if(e.matches('.ach-card'))return e.querySelector('h3').textContent;
+  if(e.matches('.sec'))return e.querySelector('h2').lastChild.textContent;
+  if(e.matches('.group-head'))return e.querySelector('h2').textContent;
+  return '처음';
+}
+function placeNow(link){
+  var e=link.closest('.ach-card,.sec');
+  if(!e){
+    var line=document.querySelector('.nav').getBoundingClientRect().bottom+8,hit=null,passed=null;
+    document.querySelectorAll('.group-head,.sec,.ach-card').forEach(function(x){
+      var r=x.getBoundingClientRect();
+      if(r.top>line)return;
+      passed=x;if(r.bottom>line)hit=x;
+    });
+    e=hit||passed||document.querySelector('.hero');
+  }
+  return {el:e,top:e.getBoundingClientRect().top};
+}
+function trailShow(){
+  var last=trail[trail.length-1];
+  returnBtn.hidden=!last;
+  document.body.classList.toggle('has-return',!!last);
+  if(last)returnBtn.textContent='↩ 돌아가기 · '+placeName(last.el);
+}
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]');
+  if(!a)return;
+  var target=document.querySelector(a.getAttribute('href'));
+  if(!target)return;
+  var move=target.getBoundingClientRect().top-document.querySelector('.nav').getBoundingClientRect().bottom;
+  if(Math.abs(move)<40)return;
+  settleId++;
+  var last=trail[trail.length-1];
+  if(last&&last.el===target)trail.pop();
+  else{trail.push(placeNow(a));if(trail.length>20)trail.shift();}
+  trailShow();
+});
+returnBtn.onclick=function(){var last=trail.pop();if(!last)return;settle(last);trailShow()};
+function settle(place){
+  var id=++settleId,start=performance.now();
+  (function fix(){
+    if(id!==settleId)return;
+    var d=place.el.getBoundingClientRect().top-place.top;
+    if(Math.abs(d)>1)window.scrollBy({top:d,behavior:'instant'});
+    if(performance.now()-start<1200)requestAnimationFrame(fix);
+  })();
+}
+['wheel','touchstart','keydown'].forEach(function(n){window.addEventListener(n,function(){settleId++},{passive:true})});
+
+/* ───── ① 학익진을 펼쳐라 ───── */
+(function(){
+var shipLayer=$('hak-ships'),fireLayer=$('hak-fire');
+var CX=450,CY=205,JP=10,LURE=4,MAIN=10,ships=[];
+function makeShip(kind,i){
+  var g=el('g',{'class':kind},shipLayer);useShip(kind,g);
+  var s={g:g,kind:kind,i:i,x:0,y:0,dir:1};ships.push(s);return s;
+}
+for(var i=0;i<JP;i++)makeShip('jp',i);
+for(i=0;i<LURE+MAIN;i++)makeShip('jo',i);
+var jp=ships.filter(function(s){return s.kind==='jp'});
+var jo=ships.filter(function(s){return s.kind==='jo'});
+var lure=jo.slice(0,LURE),main=jo.slice(LURE);
+function draw(s){s.g.setAttribute('transform','translate('+s.x.toFixed(1)+' '+s.y.toFixed(1)+') scale('+s.dir+' 1)')}
+function layout(step){
+  var p={};
+  function put(s,x,y,dir){p[ships.indexOf(s)]={x:x,y:y,dir:dir}}
+  function arc(r,a0,a1){
+    var n=jo.length,order=[],k;
+    for(k=0;k<n;k++)order.push(k);
+    order.sort(function(a,b){return Math.abs(a-(n-1)/2)-Math.abs(b-(n-1)/2)});
+    var slots=[];
+    for(k=0;k<n;k++){var a=(a0+(a1-a0)*k/(n-1))*Math.PI/180;slots.push({x:CX+r*Math.cos(a),y:CY+r*Math.sin(a)})}
+    var lureSlots=order.slice(0,LURE).sort(function(a,b){return a-b});
+    var mainSlots=order.slice(LURE).sort(function(a,b){return a-b});
+    lure.forEach(function(s,j){var q=slots[lureSlots[j]];put(s,q.x,q.y,q.x>CX?1:-1)});
+    main.forEach(function(s,j){var q=slots[mainSlots[j]];put(s,q.x,q.y,q.x>CX?1:-1)});
+  }
+  if(step==='narrow'){
+    jp.forEach(function(s,j){put(s,112+(j%5)*34,178+Math.floor(j/5)*34,1)});
+    jo.forEach(function(s,j){put(s,300+Math.floor(j/2)*46,180+(j%2)*32,1)});
+    return p;
+  }
+  if(step===0||step===1){
+    jp.forEach(function(s,j){put(s,(step?124:112)+(j%5)*38,176+Math.floor(j/5)*36,1)});
+    lure.forEach(function(s,j){put(s,step?340:400,160+j*24,1)});
+    main.forEach(function(s,j){put(s,610+(j%5)*34,300+Math.floor(j/5)*34,1)});
+    return p;
+  }
+  if(step===2){
+    jp.forEach(function(s,j){put(s,365+(j%5)*36,178+Math.floor(j/5)*42,1)});
+    lure.forEach(function(s,j){put(s,590,150+j*34,1)});
+    main.forEach(function(s,j){put(s,620+(j%5)*34,300+Math.floor(j/5)*34,1)});
+    return p;
+  }
+  if(step===3||step==='wide'){
+    jp.forEach(function(s,j){put(s,385+(j%5)*34,182+Math.floor(j/5)*40,1)});
+    arc(172,-74,74);
+    return p;
+  }
+  jp.forEach(function(s,j){put(s,398+(j%5)*30,186+Math.floor(j/5)*36,1)});
+  arc(140,-112,112);
+  return p;
+}
+var animId=0;
+function moveTo(p,ms,done){
+  var id=++animId,from=ships.map(function(s){return {x:s.x,y:s.y}}),t0=performance.now();
+  ships.forEach(function(s,k){s.dir=p[k].dir});
+  if(reduce)ms=0;
+  (function tick(now){
+    if(id!==animId)return;
+    var t=ms?Math.min(1,(now-t0)/ms):1,e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+    ships.forEach(function(s,k){s.x=from[k].x+(p[k].x-from[k].x)*e;s.y=from[k].y+(p[k].y-from[k].y)*e;draw(s)});
+    if(t<1)requestAnimationFrame(tick);else if(done)done();
+  })(performance.now());
+}
+function clearFire(){fireLayer.textContent='';jp.forEach(function(s){s.g.classList.remove('hit')})}
+function fire(list,tx,ty){
+  if(tx==null){tx=CX;ty=CY}
+  list.forEach(function(s){
+    var dx=tx-s.x,dy=(ty==='same'?0:ty-s.y),len=Math.hypot(dx,dy)||1,reach=Math.min(len-30,110);
+    el('line',{'class':'fire',x1:s.x+dx/len*20,y1:s.y+dy/len*12,x2:s.x+dx/len*reach,y2:s.y+dy/len*reach},fireLayer);
+  });
+}
+var steps=[].slice.call($('hak-steps').children);
+var texts=[
+  '준비: 일본 배들이 좁은 견내량에 모여 있어요. 조선의 많은 배는 한산도 가까이에서 기다려요.',
+  '① 판옥선 몇 척이 먼저 견내량 입구로 다가가 싸움을 걸어요.',
+  '② 물러나는 척하며 달아나자, 일본 배들이 뒤쫓아 넓은 바다로 나와요.',
+  '③ 기다리던 배들이 나와 학이 날개를 펴듯 둥글게 늘어서요.',
+  '④ 날개를 오므려 에워싸고, 여러 배가 한꺼번에 총통을 쏘아요.'
+];
+function showStep(k){steps.forEach(function(li,j){li.className=j===k?'on':(j<k?'past':'')});$('hak-msg').textContent=texts[k]}
+function setPill(which){$('hak-narrow').setAttribute('aria-pressed',which==='narrow');$('hak-wide').setAttribute('aria-pressed',which==='wide')}
+var playing=false;
+function reset(){
+  animId++;playing=false;clearFire();setPill(null);
+  $('hak-play').disabled=false;$('hak-play').textContent='▶ 재생';
+  moveTo(layout(0),reduce?0:500);showStep(0);
+}
+function play(){
+  if(playing)return;
+  playing=true;clearFire();setPill(null);$('hak-play').disabled=true;
+  var k=0;moveTo(layout(0),0);showStep(0);
+  (function next(){
+    if(!playing)return;
+    k++;
+    if(k>4){playing=false;$('hak-play').disabled=false;$('hak-play').textContent='▶ 다시 보기';return}
+    showStep(k);
+    moveTo(layout(k),k===3?1800:1500,function(){
+      if(k===4){fire(jo);jp.slice(0,6).forEach(function(s){s.g.classList.add('hit')})}
+      setTimeout(next,reduce?600:900);
+    });
+  })();
+}
+$('hak-play').onclick=play;
+$('hak-reset').onclick=reset;
+$('hak-narrow').onclick=function(){
+  animId++;playing=false;clearFire();setPill('narrow');
+  $('hak-play').disabled=false;$('hak-play').textContent='▶ 재생';
+  steps.forEach(function(li){li.className=''});
+  $('hak-msg').textContent='좁은 곳: 배들이 한 줄로 늘어서서 맨 앞의 2척만 총통을 쏠 수 있어요. 바위에 부딪힐 위험도 커요.';
+  moveTo(layout('narrow'),900,function(){fire(jo.slice(0,2),200,'same')});
+};
+$('hak-wide').onclick=function(){
+  animId++;playing=false;clearFire();setPill('wide');
+  $('hak-play').disabled=false;$('hak-play').textContent='▶ 재생';
+  steps.forEach(function(li){li.className=''});
+  $('hak-msg').textContent='넓은 곳: 배 '+jo.length+'척이 모두 둥글게 둘러서서 한꺼번에 총통을 쏠 수 있어요.';
+  moveTo(layout('wide'),900,function(){fire(jo)});
+};
+moveTo(layout(0),0);showStep(0);
+})();
+
+/* ───── ② 울돌목의 물살 ───── */
+(function(){
+var flow=$('ul-flow'),joL=$('ul-jo'),jpL=$('ul-jp'),range=$('ul-time');
+/* 물길 가운데 선(y)과 폭: 가운데(x=400)가 가장 좁아요 */
+function halfW(x){var d=Math.abs(x-400)/400;return 44+d*d*110}
+var arrows=[];
+[120,260,400,540,680].forEach(function(x){
+  [-1,0,1].forEach(function(r){
+    var g=el('g',{'class':'flow-arrow'},flow);
+    var y=180+r*halfW(x)*0.55;
+    el('line',{x1:0,y1:0,x2:0,y2:0,stroke:'#9be7e4','stroke-width':4,'stroke-linecap':'round'},g);
+    el('path',{d:'M0 0',fill:'#9be7e4'},g);
+    arrows.push({g:g,x:x,y:y});
+  });
+});
+var jo=[],jp=[],i;
+for(i=0;i<13;i++){var g=el('g',{},joL);useShip('jo',g);jo.push(g)}
+for(i=0;i<24;i++){var h=el('g',{},jpL);useShip('jp',h);jp.push(h)}
+/* 조선 배: 좁은 물길 서쪽 입구에 한 줄로 서요(일자진) */
+jo.forEach(function(g,k){
+  var row=k%5,col=Math.floor(k/5),y=180+(row-2)*30;
+  g.setAttribute('transform','translate('+(300-col*30)+' '+y+') scale(.8)');
+});
+function speedAt(t){return Math.sin(t/12*2*Math.PI*1.0)} /* -1~1, 0이면 물이 멈춤 */
+function update(){
+  var t=+range.value,v=speedAt(t),s=Math.abs(v);
+  /* v>0: 서해 쪽에서 남해 쪽(오른쪽)으로 흘러요 → 일본 배가 가는 방향과 반대 */
+  arrows.forEach(function(a){
+    var len=8+s*(a.x===400?62:44),dir=v>=0?1:-1;
+    var line=a.g.firstChild,head=a.g.lastChild;
+    var x1=a.x-dir*len/2,x2=a.x+dir*len/2;
+    line.setAttribute('x1',x1);line.setAttribute('x2',x2);line.setAttribute('y1',a.y);line.setAttribute('y2',a.y);
+    head.setAttribute('d','M'+(x2+dir*10)+' '+a.y+'L'+x2+' '+(a.y-8)+'L'+x2+' '+(a.y+8)+'Z');
+    a.g.style.opacity=s<0.08?0.25:1;
+  });
+  /* 일본 배: 좁은 물길에는 몇 척만 들어올 수 있어요 */
+  var push=v*60; /* 물살이 거꾸로 흐르면 뒤로 밀려요 */
+  jp.forEach(function(g,k){
+    var col=Math.floor(k/3),row=k%3;
+    var x=470+col*40-Math.min(0,push)*0.3+Math.max(0,push)*(0.3+col*0.05);
+    var w=halfW(x)-18,y=180+(row-1)*Math.min(30,w*0.6);
+    var wob=v>0?Math.sin(k*1.7+t*3)*s*16:0;
+    g.setAttribute('transform','translate('+x.toFixed(1)+' '+(y+wob*0.6).toFixed(1)+') rotate('+wob.toFixed(1)+') scale(.8)');
+  });
+  var out,msg;
+  if(s<0.15){out='물이 멈춘 때';msg='물이 거의 흐르지 않아요. 일본 배들이 좁은 울돌목으로 들어오기 시작해요. 좁은 곳이라 한 번에 몇 척씩밖에 들어오지 못해요.'}
+  else if(v<0){out=(s>0.7?'세게':'천천히')+' 서쪽으로';msg='물살이 서해 쪽으로 흘러요. 일본 배들이 물살을 타고 들어오지만, 좁은 물길 때문에 줄을 지어 들어와야 해요.'}
+  else{out=(s>0.7?'세게':'천천히')+' 동쪽으로';msg='물살이 거꾸로 일본 배 쪽으로 흘러요. 배가 많을수록 서로 부딪히고 밀려서 줄을 맞추기 어려워져요. 조선 배는 수가 적어 버티기가 더 쉬웠어요.'}
+  $('ul-out').textContent=out;$('ul-msg').textContent=msg;
+  range.setAttribute('aria-valuetext',out);
+}
+range.addEventListener('input',update);
+update();
+})();
+
+/* ───── ③ 거북선을 만들어 봐요 ───── */
+(function(){
+var parts=['gb-roof','gb-spike','gb-head','gb-tail'].map($),step=0;
+var steps=[].slice.call($('gb-steps').children);
+var texts=[
+  '판옥선이에요. 아래층에서는 노를 젓고, 위층에서는 군사들이 싸워요. 그런데 적이 배 위로 뛰어오르면 위험해요!',
+  '① 지붕: 판옥선 위를 판자로 덮어 거북 등처럼 만들었어요. 지붕 위에는 우리 군사가 겨우 지나다닐 만한 십자(十) 모양의 좁은 길만 남겼어요.',
+  '② 쇠못: 나머지 지붕에는 칼과 송곳을 줄지어 꽂았어요. 싸울 때는 거적이나 풀로 덮어 감춰서, 적이 뛰어오르면 찔리게 했어요.',
+  '③ 용머리: 배 앞에 용머리를 만들고, 그 입을 총구멍으로 썼어요.',
+  '④ 꼬리와 총구멍: 뒤에는 거북 꼬리를 달고 그 밑에도 총구멍을 냈어요. 양옆에도 총구멍이 6개씩 있어서 사방으로 총통을 쏠 수 있었어요. 거북선 완성!'
+];
+function show(){
+  parts.forEach(function(p,k){p.classList.toggle('off',k>=step)});
+  steps.forEach(function(li,j){li.className=j===step?'on':(j<step?'past':'')});
+  $('gb-msg').textContent=texts[step];
+  $('gb-next').disabled=step>=4;
+}
+$('gb-next').onclick=function(){if(step<4){step++;show()}};
+$('gb-reset').onclick=function(){step=0;show()};
+show();
+})();
+
+/* ───── ④ 뒤집는 카드 ───── */
+[].forEach.call(document.querySelectorAll('#flips .flip'),function(b){
+  b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+});
+
+/* ───── ⑤ 해전 지도 여행 ───── */
+(function(){
+var spots=[
+  {n:'옥포',x:751,y:181,y0:1592,d:'1592년 5월 7일',t:'임진왜란 첫 바다 승리! 일본 배 26척을 부수고 붙잡혀 있던 사람 3명을 구했어요.',c:5},
+  {n:'사천',x:572,y:126,y0:1592,d:'1592년 5월 29일',t:'거북선이 처음 싸움에 나갔어요. 이순신도 왼쪽 어깨에 총탄을 맞았어요.',c:11},
+  {n:'당포',x:652,y:240,y0:1592,d:'1592년 6월 2일',t:'거북선을 앞세워 당포에 머물던 일본 수군을 물리쳤어요.',c:12,lx:-50,ly:30},
+  {n:'한산도',x:690,y:228,y0:1592,d:'1592년 7월 8일',t:'학익진으로 일본 배 47척을 부수고 12척을 붙잡았어요.',c:1,lx:-10,ly:-24},
+  {n:'부산포',x:858,y:98,y0:1592,d:'1592년 9월 1일',t:'일본 수군의 근거지를 공격해 100여 척을 부쉈어요. 정운 장군이 목숨을 잃었어요.',c:8},
+  {n:'명량',x:64,y:300,y0:1597,d:'1597년 9월 16일',t:'13척으로 일본 배 133척을 막아 냈어요. 울돌목의 빠른 물살을 이용했어요.',c:2},
+  {n:'노량',x:506,y:168,y0:1598,d:'1598년 11월 19일',t:'명나라 진린과 함께 싸운 마지막 해전이에요. 이순신은 이 싸움에서 세상을 떠났어요.',c:6,lx:-56}
+];
+var layer=$('map-spots'),info=$('map-info'),cur=null;
+spots.forEach(function(s){
+  var g=el('g',{'class':'spot',tabindex:0,role:'button','aria-label':s.n+' '+s.d},layer);
+  el('circle',{'class':'ring',cx:s.x,cy:s.y,r:15,fill:'none',stroke:'#04122a','stroke-width':2},g);
+  el('circle',{'class':'dot',cx:s.x,cy:s.y,r:10,fill:s.y0===1592?'#f2c14e':(s.y0===1597?'#ef7666':'#9be7e4'),stroke:'#04122a','stroke-width':2.5},g);
+  var tx=el('text',{x:s.x+(s.lx||14),y:s.y+(s.ly||-12),'font-size':19,fill:'#f8f3e6'},g);tx.textContent=s.n;
+  s.g=g;
+  function pick(){
+    if(cur)cur.g.classList.remove('on');
+    cur=s;g.classList.add('on');
+    info.innerHTML='';
+    var b=document.createElement('b');b.textContent=s.n+' · '+s.d;
+    var p=document.createElement('p');p.textContent=s.t;
+    var a=document.createElement('a');a.href='#ach-'+s.c;a.textContent='📖 업적 카드 보기';
+    info.appendChild(b);info.appendChild(p);info.appendChild(a);
+  }
+  g.addEventListener('click',pick);
+  g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+});
+var yb=[].slice.call(document.querySelectorAll('#s5 [data-year]'));
+yb.forEach(function(b){b.addEventListener('click',function(){
+  var y=b.getAttribute('data-year');
+  yb.forEach(function(o){o.setAttribute('aria-pressed',o===b)});
+  spots.forEach(function(s){s.g.classList.toggle('dim',y!=='all'&&String(s.y0)!==y)});
+})});
+})();
+
+/* ───── ⑥ 군량을 모아라 ───── */
+(function(){
+var st;
+var acts={
+  farm:function(){var g=14+st.people*4;return {g:g,t:'🌾 백성과 군사가 둔전에서 농사를 지어 곡식 '+g+'자루를 거두었어요.'+(st.people<3?' (일할 사람이 더 있으면 더 많이 거둘 수 있어요)':'')}},
+  sea:function(){return {g:12,t:'🐟 바다에서 잡은 물고기와 만든 소금을 팔아 곡식 12자루로 바꿨어요.'}},
+  people:function(){
+    if(st.people>=4)return {g:0,t:'🏠 이미 많은 백성이 돌아와 함께 일하고 있어요. 이제 농사를 지어 볼까요?'};
+    st.people++;return {g:0,t:'🏠 전쟁을 피해 떠돌던 백성들이 돌아왔어요. 이제 둔전에서 일할 사람이 늘었어요!'};
+  }
+};
+var EAT=6,GOAL=100;
+function render(){
+  var pct=Math.max(0,Math.min(100,st.grain/GOAL*100));
+  $('store-fill').style.height=pct+'%';
+  $('store-num').textContent=st.grain+'자루';
+  $('store').setAttribute('aria-label','곡식 창고 '+st.grain+'자루');
+  $('g-day').textContent=st.day;
+  $('g-people').textContent=['조금','늘었어요','많아요','아주 많아요','수만 집!'][st.people];
+}
+function reset(){
+  st={grain:20,day:0,people:0,done:false};
+  $('g-log').textContent='';$('g-msg').textContent='어떤 방법으로 곡식을 모을까요? 처음 창고에는 20자루가 있어요.';
+  [].forEach.call(document.querySelectorAll('#s6 [data-act]'),function(b){b.disabled=false});
+  render();
+}
+[].forEach.call(document.querySelectorAll('#s6 [data-act]'),function(b){
+  b.addEventListener('click',function(){
+    if(st.done)return;
+    var r=acts[b.getAttribute('data-act')]();
+    st.grain+=r.g;st.day++;st.grain=Math.max(0,st.grain-EAT);
+    var li=document.createElement('li');li.textContent=st.day+'일째: '+r.t+' 군사들이 '+EAT+'자루를 먹었어요.';
+    $('g-log').insertBefore(li,$('g-log').firstChild);
+    if(st.grain>=GOAL){
+      st.done=true;$('g-msg').textContent='🎉 창고가 가득 찼어요! '+st.day+'일 만에 모았어요. 이제 군사들이 배불리 먹고 힘을 낼 수 있어요.';
+      [].forEach.call(document.querySelectorAll('#s6 [data-act]'),function(x){x.disabled=true});
+    }else if(st.grain<10){$('g-msg').textContent='😟 곡식이 얼마 남지 않았어요! 어서 곡식을 모아야 해요.'}
+    else{$('g-msg').textContent='창고에 '+st.grain+'자루가 있어요. 목표까지 '+(GOAL-st.grain)+'자루 남았어요.'}
+    render();
+  });
+});
+$('g-reset').onclick=reset;
+reset();
+})();
+
+/* ───── ⑦ 나도 난중일기 ───── */
+(function(){
+var f=$('diary-form'),page=$('diary-page');
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  page.textContent='';
+  var h=document.createElement('h4');h.textContent=($('d-date').value.trim()||'오늘')+' 일기';
+  var w=document.createElement('div');w.className='w';w.textContent='날씨: '+$('d-weather').value;
+  var p1=document.createElement('p');p1.textContent=$('d-did').value.trim()||'(오늘 한 일을 적어 보세요)';
+  var p2=document.createElement('p');p2.textContent=$('d-feel').value.trim();
+  page.appendChild(h);page.appendChild(w);page.appendChild(p1);if(p2.textContent)page.appendChild(p2);
+  page.hidden=false;
+});
+f.addEventListener('reset',function(){page.hidden=true;page.textContent=''});
+})();
+
+/* ───── ⑧ 꼬마 역사학자 퀴즈 ───── */
+(function(){
+var Q=[
+  {q:'한산도대첩에서 조선 수군이 학이 날개를 편 모양으로 적을 둘러싼 방법은?',o:['학익진','일자진','장사진'],a:0,e:'학익진은 학이 날개를 편 모양으로 배를 늘어세워 적을 에워싸는 방법이에요.'},
+  {q:'명량해전 때 조선 수군의 배는 몇 척이었을까요?',o:['3척','13척','133척'],a:1,e:'칠천량에서 빠져나온 12척에 백성이 가져온 1척을 더해 13척이었어요. 133척은 일본 배의 수예요.'},
+  {q:'"이순신은 23전 23승, 한 번도 지지 않았다"는 말은 맞을까요?',o:['맞아요, 정확한 기록이에요','근거가 부족한 말이에요'],a:1,e:'해전을 몇 번으로 세느냐는 연구자마다 기준이 달라서, "23전 23승"은 근거가 부족한 말이에요. "큰 해전에서 잇달아 이겼다"고 하는 것이 정확해요.'},
+  {q:'옛 기록에 따르면 거북선의 등(지붕)에는 무엇을 꽂았을까요?',o:['칼과 송곳','깃발','배 전체를 덮은 쇠판'],a:0,e:'지붕 위에 칼과 송곳을 꽂아 적이 뛰어오르지 못하게 했어요. 배 전체를 쇠로 덮었다는 근거는 확실하지 않아요.'},
+  {q:'『난중일기』는 2013년에 무엇이 되었을까요?',o:['유네스코 세계기록유산','올림픽 기념품','처음 인쇄된 책'],a:0,e:'『난중일기』는 1962년 국보가 되었고, 2013년 유네스코 세계기록유산이 되었어요.'},
+  {q:'노량해전에서 이순신과 함께 싸운 명나라 수군 장수는?',o:['원균','진린','이억기'],a:1,e:'명나라 수군 장수 진린이 조·명 연합 수군을 이루어 함께 싸웠어요. 원균과 이억기는 조선의 장수예요.'}
+];
+var list=$('quiz'),got,done;
+function build(){
+  list.textContent='';got=0;done=0;$('q-score').textContent='';
+  Q.forEach(function(item){
+    var li=document.createElement('li');
+    var p=document.createElement('p');p.className='q';p.textContent=item.q;li.appendChild(p);
+    var opts=document.createElement('div');opts.className='opts';li.appendChild(opts);
+    var ex=document.createElement('p');ex.className='explain';ex.setAttribute('aria-live','polite');li.appendChild(ex);
+    item.o.forEach(function(t,k){
+      var b=document.createElement('button');b.type='button';b.textContent=t;
+      b.onclick=function(){
+        [].forEach.call(opts.children,function(x,j){x.disabled=true;if(j===item.a)x.classList.add('right')});
+        if(k===item.a){got++;ex.textContent='⭕ 정답! '+item.e}
+        else{b.classList.add('wrong');ex.textContent='❌ 아쉬워요. '+item.e}
+        done++;
+        if(done===Q.length){
+          var s=$('q-score');s.textContent='';
+          if(got===Q.length){var tr=document.createElement('span');tr.className='trophy';tr.textContent='🏆';s.appendChild(tr);s.appendChild(document.createTextNode('만점! 6문제를 모두 맞혔어요. 꼬마 역사학자 인정!'))}
+          else s.textContent=Q.length+'문제 중 '+got+'문제를 맞혔어요. 업적 카드를 다시 읽고 도전해 보세요!';
+        }
+      };
+      opts.appendChild(b);
+    });
+    list.appendChild(li);
+  });
+}
+$('q-reset').onclick=build;
+build();
+})();
+
+})();
+</script>
+</body>
+</html>
