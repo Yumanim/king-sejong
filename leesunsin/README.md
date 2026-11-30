@@ -71,8 +71,8 @@
 | 10 | 첫 삼도수군통제사와 한산도 통제영 | [Korea-Tongyeong-Hansan Island-Jeseungdang-01.jpg](https://commons.wikimedia.org/wiki/File:Korea-Tongyeong-Hansan_Island-Jeseungdang-01.jpg) | Asfreeas | CC BY-SA 3.0 | 간접 자료 |
 | 12 | 당포·당항포해전 | [당포승전도 (Battle of Dangpo, 1604).jpg](https://commons.wikimedia.org/wiki/File:%EB%8B%B9%ED%8F%AC%EC%8A%B9%EC%A0%84%EB%8F%84_(Battle_of_Dangpo,_1604).jpg) | 작자 미상 | Public domain | 후대 제작 |
 | 13 | 고금도 통제영과 둔전 | [Chungmusa.jpg](https://commons.wikimedia.org/wiki/File:Chungmusa.jpg) | 김은아89 | CC BY-SA 4.0 | 간접 자료 |
-| 4 | 난중일기 | `nanjung_diary.jpg`(저장소 파일) | 확인 중 | 확인 중 | 이순신 때 실물(사진 모습으로 판단) |
-| 14 | 피란민 보살피기 | `rice2.jpg`(저장소 파일) | 확인 중 | 확인 중 | 간접 자료(약 100여 년 전 사진) |
+| 4 | 난중일기 | `nanjung_diary.jpg`(저장소 파일) | 알 수 없음 | 알 수 없음 | 이순신 때 실물(사진 모습으로 판단) |
+| 14 | 피란민 보살피기 | `rice2.jpg`(저장소 파일) | 알 수 없음 | 알 수 없음 | 간접 자료(약 100여 년 전 사진) |
 | 15 | 임진장초 | [이순신 난중일기 및 서간첩 임진장초.jpg](https://commons.wikimedia.org/wiki/File:%EC%9D%B4%EC%88%9C%EC%8B%A0_%EB%82%9C%EC%A4%91%EC%9D%BC%EA%B8%B0_%EB%B0%8F_%EC%84%9C%EA%B0%84%EC%B2%A9_%EC%9E%84%EC%A7%84%EC%9E%A5%EC%B4%88.jpg) | 문화재청(현 국가유산청) | Public domain | 이순신 때 실물 |
 | 20 | 녹둔도 전투 | [Daedongyeojido (Gyujanggak) 02-01.jpg](https://commons.wikimedia.org/wiki/File:Daedongyeojido_(Gyujanggak)_02-01.jpg) | 김정호 | Public domain | 후대 제작(1861) |
 
@@ -80,7 +80,8 @@
 
 ### 참고 사항
 
-- 4위와 14위 사진은 출처와 라이선스를 아직 확인하지 못했습니다. 그래서 `SPEC.md`의 "커먼즈의 자유 라이선스 사진만 쓴다"는 규칙의 예외이며, 캡션에도 "출처: 아직 확인하지 못했어요"라고 적었습니다. 출처를 확인하면 표와 캡션을 고쳐야 합니다.
+- 4위와 14위 사진은 `SPEC.md`의 "커먼즈의 자유 라이선스 사진만 쓴다"는 규칙의 예외입니다.
+- 4위와 14위 사진은 출처를 알 수 없어 캡션에 출처를 적지 않았습니다. 출처를 찾으면 표와 캡션에 더해야 합니다.
 - 14위 사진은 임진왜란보다 300년쯤 뒤(조선 말~1900년대 초 무렵)의 백성 모습입니다. 피란민 사진이 아니므로 간접 자료로 표시했습니다.
 - 사진 주소는 Commons API가 돌려준 썸네일 주소를 그대로 썼습니다. API가 `thumb.wikimedia.org`의 960px 썸네일을 돌려줘서, 사양서의 `upload.wikimedia.org` 640px와 다릅니다. 원본이 작은 파일은 `upload.wikimedia.org` 원본 주소입니다.
 - 15위 파일은 이름이 "난중일기 및 서간첩 임진장초"이지만 사진 속 책은 『임진장초』입니다. 그래서 4위 난중일기가 아니라 15위에 넣었습니다.
